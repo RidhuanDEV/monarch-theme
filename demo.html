@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monarch Theme — All 33+ System Components</title>
+  <style>
+    body { margin: 0; padding: 16px; background: var(--mc-bg, #040810); color: var(--mc-ink, #e6f7ff); font-family: system-ui, sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--mc-line); padding-bottom: 14px; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 16px; }
+    .card { min-width: 0; padding: 16px; border: 1px solid var(--mc-line); border-radius: 3px; background: var(--mc-card); display: grid; gap: 12px; align-content: start; }
+    .card h3 { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mc-acc); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <script src="./window.js"></script>
+  <script src="./button.js"></script>
+  <script src="./toggle.js"></script>
+  <script src="./checkbox.js"></script>
+  <script src="./radio.js"></script>
+  <script src="./input.js"></script>
+  <script src="./textarea.js"></script>
+  <script src="./select.js"></script>
+  <script src="./combobox.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./slider.js"></script>
+  <script src="./otp.js"></script>
+  <script src="./tags.js"></script>
+  <script src="./upload.js"></script>
+  <script src="./calendar.js"></script>
+  <script src="./color.js"></script>
+  <script src="./tabs.js"></script>
+  <script src="./accordion.js"></script>
+  <script src="./menu.js"></script>
+  <script src="./pagination.js"></script>
+  <script src="./stepper.js"></script>
+  <script src="./sortable.js"></script>
+  <script src="./card.js"></script>
+  <script src="./progress.js"></script>
+  <script src="./spinner.js"></script>
+  <script src="./rating.js"></script>
+  <script src="./like.js"></script>
+  <script src="./copy.js"></script>
+  <script src="./toast.js"></script>
+  <script src="./tooltip.js"></script>
+  <script src="./modal.js"></script>
+  <script src="./drawer.js"></script>
+  <script src="./command.js"></script>
+  <script src="./alert.js"></script>
+
+  <monarch-backdrop></monarch-backdrop>
+  <main>
+    <header>
+      <h1>Monarch System Component Kit</h1>
+      <div class="row">
+        <monarch-toggle id="themeTog" label="Light Mode"></monarch-toggle>
+        <monarch-toggle id="sfxTog" label="System Sound"></monarch-toggle>
+        <monarch-button id="cmdBtn" variant="secondary">Cmd + K</monarch-button>
+      </div>
+    </header>
+
+    <monarch-window heading="STATUS WINDOW" subtitle="All 33 Controls + System HUD">
+      <div class="grid">
+        <div class="card">
+          <h3>Actions & Feedback</h3>
+          <div class="row">
+            <monarch-button id="actBtn">Confirm</monarch-button>
+            <monarch-button variant="secondary">Cancel</monarch-button>
+            <monarch-button variant="danger">Abort</monarch-button>
+          </div>
+          <div class="row">
+            <monarch-like count="42">Endorse</monarch-like>
+            <monarch-copy text="SYS-7741">Copy ID</monarch-copy>
+            <monarch-tooltip text="Top-layer telemetry hint">?</monarch-tooltip>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Selection & Inputs</h3>
+          <monarch-checkbox checked>Auto-accept Daily Quests</monarch-checkbox>
+          <monarch-radio label="Role">
+            <option value="assassin" selected>Assassin</option>
+            <option value="mage">Mage</option>
+            <option value="tank">Tank</option>
+          </monarch-radio>
+          <monarch-input label="Hunter Name" placeholder="Sung Jinwoo"></monarch-input>
+          <monarch-counter value="5" min="1" max="20"></monarch-counter>
+        </div>
+
+        <div class="card">
+          <h3>Overlays & Pickers</h3>
+          <monarch-select label="Rank">
+            <option value="e">E-Rank</option>
+            <option value="b">B-Rank</option>
+            <option value="s" selected>S-Rank</option>
+          </monarch-select>
+          <monarch-combobox label="Skill"></monarch-combobox>
+          <div class="row">
+            <monarch-menu label="Commands"></monarch-menu>
+            <monarch-button id="modBtn" variant="secondary">Modal</monarch-button>
+            <monarch-button id="drwBtn" variant="secondary">Drawer</monarch-button>
+            <monarch-button id="tstBtn" variant="secondary">Toast</monarch-button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Meters & Data</h3>
+          <monarch-slider label="Mana" min="0" max="100" value="72" unit="%"></monarch-slider>
+          <monarch-progress id="prog" value="0.72"></monarch-progress>
+          <div class="row">
+            <monarch-spinner id="spin">Syncing</monarch-spinner>
+            <monarch-rating value="4"></monarch-rating>
+          </div>
+          <monarch-otp len="4" label="PIN"></monarch-otp>
+        </div>
+
+        <div class="card">
+          <h3>Navigation & Lists</h3>
+          <monarch-tabs label="View"></monarch-tabs>
+          <monarch-stepper step="1"></monarch-stepper>
+          <monarch-pagination page="2" total="7"></monarch-pagination>
+          <monarch-accordion heading="Raid Rules">
+            Always register party clearance before entering double dungeons.
+          </monarch-accordion>
+        </div>
+
+        <div class="card">
+          <h3>Rich Controls</h3>
+          <monarch-tags value="shadow,arise"></monarch-tags>
+          <monarch-textarea label="Logs" maxlength="140" placeholder="Mission report..."></monarch-textarea>
+          <monarch-color value="#5fd0ff"></monarch-color>
+          <monarch-upload></monarch-upload>
+        </div>
+
+        <div class="card">
+          <h3>Calendar, Card & Alerts</h3>
+          <monarch-calendar value="2026-12-04"></monarch-calendar>
+          <monarch-card>
+            <strong>Shadow Extraction</strong><br />Tap to inspect requirements.
+            <div slot="back">Requires 0 mana cost after Monarch awakening.</div>
+          </monarch-card>
+          <monarch-sortable></monarch-sortable>
+          <monarch-alert variant="warning" heading="Warning">Daily quest deadline approaching.</monarch-alert>
+        </div>
+      </div>
+    </monarch-window>
+  </main>
+
+  <monarch-modal id="mod" heading="SYSTEM CONFIRMATION">
+    Proceed with dungeon gate entry?
+    <monarch-button slot="actions" id="modOk">Confirm</monarch-button>
+  </monarch-modal>
+  <monarch-drawer id="drw" side="right" heading="HUNTER DETAILS">
+    Inventory & passive buffs overview.
+  </monarch-drawer>
+  <monarch-toast id="tst">System telemetry synchronized.</monarch-toast>
+  <monarch-command id="cmd"></monarch-command>
+
+  <script>
+    themeTog.addEventListener('change', () => {
+      document.documentElement.dataset.theme = themeTog.checked ? 'light' : 'dark';
+    });
+    sfxTog.addEventListener('change', () => { window.MonarchFX.sound = sfxTog.checked; });
+    actBtn.addEventListener('click', () => { actBtn.done(1.4); prog.set(1); spin.done(); });
+    modBtn.addEventListener('click', () => mod.show());
+    modOk.addEventListener('click', () => mod.hide());
+    drwBtn.addEventListener('click', () => drw.show());
+    tstBtn.addEventListener('click', () => tst.show('Quest updated [VERIFIED]'));
+    cmdBtn.addEventListener('click', () => cmd.show());
+  </script>
+</body>
+</html>

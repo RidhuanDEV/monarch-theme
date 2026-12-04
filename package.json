@@ -1,0 +1,17 @@
+{
+  "name": "monarch-theme",
+  "version": "1.0.0",
+  "description": "Zero-dependency Solo Leveling System HUD Web Components with canvas VFX rings, sparks, corner lock-ons, and keyboard/form accessibility.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RidhuanDEV/monarch-theme.git"
+  },
+  "types": "types-monarch-theme.d.ts",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "node tools/test.mjs"
+  }
+}

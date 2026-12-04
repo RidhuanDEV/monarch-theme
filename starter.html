@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monarch Theme — Starter</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--mc-bg, #040810);
+      color: var(--mc-ink, #e6f7ff);
+      font-family: system-ui, sans-serif;
+    }
+    .stack { width: min(460px, 100%); display: grid; gap: 16px; }
+  </style>
+</head>
+<body>
+  <script src="./window.js"></script>
+  <script src="./button.js"></script>
+  <script src="./checkbox.js"></script>
+  <script src="./select.js"></script>
+
+  <monarch-backdrop></monarch-backdrop>
+  <div class="stack">
+    <monarch-window id="win" heading="SYSTEM NOTICE" subtitle="Starter Example">
+      <monarch-change id="chg" message="Job advancement ready." from="Necromancer" to="Shadow Monarch"></monarch-change>
+      <monarch-select label="Dungeon Gate">
+        <option value="red">Red Gate (A-Rank)</option>
+        <option value="blue" selected>Blue Gate (B-Rank)</option>
+        <option value="double">Double Dungeon (S-Rank)</option>
+      </monarch-select>
+      <monarch-checkbox checked>Enable Shadow Extraction SFX</monarch-checkbox>
+      <monarch-button id="go">Arise</monarch-button>
+    </monarch-window>
+  </div>
+
+  <script>
+    const go = document.getElementById('go');
+    const chg = document.getElementById('chg');
+    go.addEventListener('click', () => {
+      go.done(1.5);
+      chg.pulse();
+    });
+  </script>
+</body>
+</html>

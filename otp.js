@@ -1,0 +1,360 @@
+// Monarch OTP: verification code slots with corner lock-on, paste support, and error pulse.
+//
+// One file, no dependencies. Use <monarch-otp len="6" label="Auth Code"></monarch-otp>.
+// Read/set el.value, call el.error() or el.clear(). Fires input, change, monarch:complete. Form-associated.
+(() => {
+function component(fx) {
+const { esc, at, later, brackets, ring, sparks, playSfx } = fx;
+
+class MonarchOtp extends fx.Base {
+  static delegates = true;
+  static formAssociated = true;
+  static observedAttributes = ['value', 'len', 'disabled', 'label'];
+  static css = `
+    .row { display: inline-flex; gap: 8px; }
+    .row.err .slot { border-color: var(--mc-danger); animation: mc-err .28s ease-out; }
+    .slot { width: 42px; height: 48px; padding: 0; border: var(--mc-bw) solid var(--mc-line); border-radius: var(--mc-r); background: var(--mc-card); color: var(--mc-ink); text-align: center; font-family: var(--mc-mono); font-size: 18px; font-weight: 700; outline: none; caret-color: var(--mc-acc); transition: border-color .14s, box-shadow .14s; }
+    .slot:hover:not(:disabled) { border-color: var(--mc-edge); }
+    .slot:focus { border-color: var(--mc-acc); box-shadow: 0 0 12px -3px var(--mc-glow); }
+    .slot.filled { border-color: var(--mc-edge); }
+    .slot:disabled { opacity: .45; cursor: not-allowed; }
+    @keyframes mc-err { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }`;
+
+  get len() { return Math.max(2, Math.min(10, +(this.getAttribute('len') || 6))); }
+  get value() { return this.slots ? this.slots.map((s) => s.value).join('') : (this.getAttribute('value') || ''); }
+  set value(v) {
+    const clean = String(v ?? '').replace(/\D/g, '').slice(0, this.len);
+    if (!this.slots) { this.setAttribute('value', clean); return; }
+    this.slots.forEach((s, i) => { s.value = clean[i] || ''; s.classList.toggle('filled', !!s.value); });
+    this.internals.setFormValue(clean);
+  }
+  get disabled() { return this.hasAttribute('disabled'); }
+  set disabled(v) { this.toggleAttribute('disabled', !!v); }
+  attributeChangedCallback(name, _, v) {
+    if (!this.slots) return;
+    if (name === 'value') this.value = v;
+    else if (name === 'disabled') this.slots.forEach((s) => { s.disabled = this.disabled; });
+  }
+  formResetCallback() { if (this.slots) this.clear(); }
+  formDisabledCallback(d) { this.slots?.forEach((s) => { s.disabled = d || this.disabled; }); }
+
+  render() {
+    const n = this.len, lbl = esc(this.getAttribute('label') || 'Verification code');
+    return `<div class="row" role="group" part="otp" aria-label="${lbl}">${Array.from({ length: n }, (_, i) =>
+      `<input class="slot" part="slot" type="text" inputmode="numeric" maxlength="1" autocomplete="${i === 0 ? 'one-time-code' : 'off'}" aria-label="${lbl} ${i + 1} of ${n}"${this.disabled ? ' disabled' : ''}>`
+    ).join('')}</div>`;
+  }
+  setup() {
+    this.row = this.$('.row'); this.slots = this.$$('.slot');
+    this.value = this.getAttribute('value') || '';
+    this.slots.forEach((s, i) => {
+      s.addEventListener('input', () => {
+        const d = s.value.replace(/\D/g, '');
+        s.value = d.slice(-1); s.classList.toggle('filled', !!s.value);
+        this.internals.setFormValue(this.value);
+        this.emit('input');
+        if (s.value) {
+          const c = at(s); brackets(c.x, c.y, c.w, c.h, { arm: 5, gap: 5, life: 0.25 }); playSfx('tick');
+          if (i < this.slots.length - 1) this.slots[i + 1].focus();
+        }
+        if (this.value.length === this.len) {
+          const rc = at(this.row); ring(rc.x, rc.y, { r: 34, square: true, life: 0.42 }); sparks(rc.x, rc.y, { n: 10, spread: 60, life: 0.55 });
+          playSfx('lock'); this.emit('change'); this.emit('monarch:complete', { value: this.value });
+        }
+      });
+      s.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !s.value && i > 0) { this.slots[i - 1].focus(); this.slots[i - 1].value = ''; this.slots[i - 1].classList.remove('filled'); this.internals.setFormValue(this.value); }
+        else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); this.slots[i - 1].focus(); }
+        else if (e.key === 'ArrowRight' && i < this.slots.length - 1) { e.preventDefault(); this.slots[i + 1].focus(); }
+      });
+      s.addEventListener('paste', (e) => {
+        const txt = (e.clipboardData?.getData('text') || '').replace(/\D/g, '');
+        if (!txt) return;
+        e.preventDefault(); this.value = txt; this.emit('input');
+        const next = Math.min(this.len - 1, txt.length); this.slots[next].focus();
+        if (this.value.length === this.len) { playSfx('lock'); this.emit('change'); this.emit('monarch:complete', { value: this.value }); }
+      });
+    });
+  }
+  error() {
+    this.row.classList.add('err'); playSfx('error');
+    const c = at(this.row); brackets(c.x, c.y, c.w, c.h, { arm: 7, gap: 7, life: 0.4, col: fx.P.danger });
+    later(420, () => this.row.classList.remove('err'));
+  }
+  clear() {
+    this.value = ''; this.slots[0]?.focus(); this.emit('input');
+  }
+}
+fx.define('monarch-otp', MonarchOtp);
+}
+
+// >>> monarch core (copied from core.js by tools/build.mjs: edit core.js, not this block)
+// Monarch Theme VFX core: HUD springs, telemetry canvas layer, corner lock-ons, sparks and Base element.
+// Each component file carries a copy of this between its core markers, so any one file works on its own. The first one loaded
+// sets window.MonarchFX and the others use it. Edit this file, then run `node tools/build.mjs` to stamp it into the components.
+(() => {
+'use strict';
+if (window.MonarchFX) return;
+const TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
+const out = (t) => 1 - (1 - t) ** 3, inn = (t) => t * t * t;
+
+// Stiff magnetic spring for crisp HUD precision without cartoon wobble.
+class Spring {
+  constructor(x = 0, k = 480, d = 34) { this.x = x; this.v = 0; this.to = x; this.k = k; this.d = d; }
+  step(dt) { if (!(dt > 0)) return this.x; for (let n = Math.ceil(dt / 0.008), h = dt / n; n--;) { this.v += (-this.k * (this.x - this.to) - this.d * this.v) * h; this.x += this.v * h; } return this.x; }
+}
+
+// Palette for canvas VFX and default :root tokens (--mc-*).
+const P = { bg: '#040810', surface: '#071020', frame: '#5c8cbb', edge: '#bfe8ff', accent: '#5fd0ff', ok: '#4dffa6', warn: '#ffd166', danger: '#ff5c7c', ink: '#e6f7ff', glow: '#5fd0ff' };
+const DARK_VARS = '--mc-bg:#040810;--mc-card:#071020;--mc-surface:#0b182c;--mc-ink:#e6f7ff;--mc-dim:#a9c4dd;--mc-line:#5c8cbb;--mc-edge:#bfe8ff;--mc-acc:#5fd0ff;--mc-acc-ink:#04101e;--mc-ok:#4dffa6;--mc-warn:#ffd166;--mc-danger:#ff5c7c;--mc-track:#152740;--mc-r:2px;--mc-bw:1.5px;--mc-glow:rgba(95,208,255,.55);--mc-glow-soft:rgba(95,208,255,.22);--mc-hatch:rgba(140,210,255,.045);--mc-sh:0 0 24px -10px var(--mc-glow),inset 0 0 28px -18px var(--mc-glow-soft);--mc-font:"Jost Variable","Jost","Inter",-apple-system,"Segoe UI",system-ui,sans-serif;--mc-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;';
+const LIGHT_VARS = '--mc-bg:#f3f7fc;--mc-card:#ffffff;--mc-surface:#eef5fc;--mc-ink:#06263f;--mc-dim:#3d5c78;--mc-line:#3b729c;--mc-edge:#0a5a86;--mc-acc:#087ec2;--mc-acc-ink:#ffffff;--mc-ok:#0b6b3f;--mc-warn:#9a5b00;--mc-danger:#c01e3a;--mc-track:#c7d8e8;--mc-glow:transparent;--mc-glow-soft:transparent;--mc-hatch:rgba(10,90,134,.045);--mc-sh:0 2px 10px -4px rgba(6,38,63,.12);';
+// :where() keeps zero specificity so host stylesheets override effortlessly.
+const pageCss = `:where(:root){${DARK_VARS}}:where(:root[data-theme="light"],:root[data-mc-theme="light"]){${LIGHT_VARS}}
+canvas.monarch-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}`;
+document.head.append(Object.assign(document.createElement('style'), { textContent: pageCss }));
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let calm = reduce.matches; reduce.addEventListener?.('change', (e) => { calm = e.matches; });
+
+let g = null, dpr = 1;
+const front = { c: null, g: null, live: [], dirty: false }, layers = [front];
+function ensureFront() {
+  if (front.c || !document.body) return;
+  front.c = Object.assign(document.createElement('canvas'), { className: 'monarch-fx' }); front.c.setAttribute('aria-hidden', 'true');
+  document.body.append(front.c); front.g = front.c.getContext('2d'); size();
+}
+function size() { dpr = Math.min(2, devicePixelRatio || 1); if (front.c) { front.c.width = innerWidth * dpr; front.c.height = innerHeight * dpr; } }
+addEventListener('resize', size);
+function backLayer(canvas) { const L = { c: canvas, g: canvas.getContext('2d'), live: [], dirty: false }; layers.push(L); return L; }
+const add = (life, draw, L) => { const p = { t: 0, life, draw }; if (!calm || life === Infinity) { L = L || front; if (L === front) ensureFront(); L.live.push(p); start(); } return p; };
+const persist = (draw, layer) => add(Infinity, draw, layer);
+function syncPaletteFromRoot() {
+  if (!document.documentElement) return;
+  const cs = getComputedStyle(document.documentElement);
+  const pick = (v, fb) => { const s = cs.getPropertyValue(v).trim(); return s || fb; };
+  P.bg = pick('--mc-bg', P.bg); P.surface = pick('--mc-card', P.surface); P.frame = pick('--mc-line', P.frame);
+  P.edge = pick('--mc-edge', P.edge); P.accent = pick('--mc-acc', P.accent); P.ok = pick('--mc-ok', P.ok);
+  P.ink = pick('--mc-ink', P.ink); P.glow = pick('--mc-glow', P.glow);
+}
+function tick(dt) {
+  for (const L of layers) {
+    if (!L.c || (!L.live.length && !L.dirty)) continue;
+    let ox = scrollX, oy = scrollY;
+    if (L !== front) {
+      if (!L.c.isConnected) { L.live = []; L.dirty = false; continue; }
+      const r = L.c.getBoundingClientRect(), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+      if (L.c.width !== w) L.c.width = w; if (L.c.height !== h) L.c.height = h; ox += r.left; oy += r.top;
+    }
+    g = L.g; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, L.c.width / dpr, L.c.height / dpr);
+    g.translate(-ox, -oy); g.lineJoin = 'miter'; g.lineCap = 'square';
+    L.live = L.live.filter((p) => !p.dead && (p.t += dt) < p.life);
+    if (!calm) for (const p of L.live) { g.save(); p.draw(p.t / p.life, p.t, dt); g.restore(); }
+    L.dirty = !calm && L.live.length > 0;
+  }
+}
+
+// Clock loop (shared with advance() so headless stepped inspection works deterministically).
+let now = 0, last = 0, running = false;
+const frames = new Set(), timers = [];
+const later = (ms, f) => { timers.push({ at: now + ms / 1000, f }); start(); };
+function advance(dt) {
+  now += dt;
+  const due = timers.filter((q) => q.at <= now).sort((a, b) => a.at - b.at);
+  if (due.length) for (const q of due) timers.splice(timers.indexOf(q), 1);
+  for (const q of due) q.f();
+  for (const f of frames) f(dt);
+  tick(dt);
+}
+function loop(ms) {
+  if (!running) return;
+  const dt = clamp((ms - last) / 1000, 0, 0.034); last = ms;
+  if (!api.paused) advance(dt * clamp(api.speed ?? 1, 0.05, 4));
+  if (!frames.size && !timers.length && layers.every((L) => !L.live.length && !L.dirty)) { running = false; return; }
+  requestAnimationFrame(loop);
+}
+function start() { if (running) return; syncPaletteFromRoot(); running = true; last = performance.now(); requestAnimationFrame(loop); }
+
+// ───────── Monarch HUD effects ─────────
+// Diamond or circular telemetry ring that expands and thins out cleanly.
+function ring(x, y, { r = 46, square = true, life = 0.55, w = 2.2, col, layer } = {}) {
+  add(life, (k) => {
+    const rad = r * (0.25 + out(k) * 0.85), alpha = 1 - inn(k);
+    g.globalAlpha = alpha; g.strokeStyle = col || P.accent; g.lineWidth = Math.max(0.4, w * (1 - k * 0.7));
+    if (P.glow !== 'transparent') { g.shadowColor = col || P.accent; g.shadowBlur = 10; }
+    g.beginPath();
+    if (square) { g.moveTo(x, y - rad); g.lineTo(x + rad, y); g.lineTo(x, y + rad); g.lineTo(x - rad, y); g.closePath(); }
+    else g.arc(x, y, rad, 0, TAU);
+    g.stroke();
+  }, layer);
+}
+
+// Square data sparks rising and burning out.
+function sparks(x, y, { n = 14, spread = 44, speed = 85, size = 3.2, life = 0.72, col, layer } = {}) {
+  const parts = Array.from({ length: n }, () => ({
+    px: x + rnd(-spread * 0.5, spread * 0.5), py: y + rnd(-spread * 0.25, spread * 0.25),
+    vx: rnd(-35, 35), vy: -speed * rnd(0.55, 1.25), s: size * rnd(0.7, 1.35),
+  }));
+  add(life, (k, _, dt) => {
+    g.fillStyle = col || P.edge;
+    if (P.glow !== 'transparent') { g.shadowColor = col || P.accent; g.shadowBlur = 9; }
+    for (const q of parts) {
+      q.px += q.vx * dt; q.py += q.vy * dt; q.vy *= 0.96;
+      const s = q.s * (1 - k * 0.85); if (s <= 0.25) continue;
+      g.globalAlpha = 1 - k * 0.75; g.fillRect(q.px - s / 2, q.py - s / 2, s, s);
+    }
+  }, layer);
+}
+
+// Corner HUD lock-on brackets snapping inward around an element box.
+function brackets(x, y, w, h, { arm = 11, gap = 14, life = 0.42, col, layer } = {}) {
+  add(life, (k) => {
+    const pad = gap * (1 - out(k)), hw = w / 2 + pad, hh = h / 2 + pad;
+    g.globalAlpha = 1 - inn(clamp((k - 0.55) / 0.45));
+    g.strokeStyle = col || P.edge; g.lineWidth = 2;
+    if (P.glow !== 'transparent') { g.shadowColor = col || P.accent; g.shadowBlur = 8; }
+    g.beginPath();
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const cx = x + sx * hw, cy = y + sy * hh;
+      g.moveTo(cx - sx * arm, cy); g.lineTo(cx, cy); g.lineTo(cx, cy - sy * arm);
+    }
+    g.stroke();
+  }, layer);
+}
+
+// Crisp horizontal scan beam sweeping top-to-bottom across an element bounds.
+function scan(x, y, w, h, { life = 0.36, col, dir = 1, layer } = {}) {
+  add(life, (k) => {
+    const u = out(k), py = dir >= 0 ? lerp(y - h / 2, y + h / 2, u) : lerp(y + h / 2, y - h / 2, u);
+    g.globalAlpha = Math.sin(k * Math.PI);
+    g.strokeStyle = col || P.accent; g.lineWidth = 2;
+    if (P.glow !== 'transparent') { g.shadowColor = col || P.accent; g.shadowBlur = 10; }
+    g.beginPath(); g.moveTo(x - w / 2, py); g.lineTo(x + w / 2, py); g.stroke();
+  }, layer);
+}
+
+// Geometric telemetry shards scattering out on completion or level-up.
+function shards(x, y, { n = 8, speed = 150, size = 4.5, life = 0.58, dir = -Math.PI / 2, arc = TAU, col, layer } = {}) {
+  for (let i = 0; i < n; i++) {
+    const a = dir + rnd(-arc / 2, arc / 2), v = speed * rnd(0.5, 1.15), s = size * rnd(0.65, 1.3), spin = rnd(-6, 6);
+    add(life * rnd(0.75, 1.05), (k, t) => {
+      const px = x + Math.cos(a) * v * t * (1 - k * 0.25), py = y + Math.sin(a) * v * t * (1 - k * 0.25) + 120 * t * t;
+      const sc = s * (1 - inn(clamp((k - 0.5) / 0.5))); if (sc < 0.3) return;
+      g.globalAlpha = 1 - inn(clamp((k - 0.55) / 0.45));
+      g.translate(px, py); g.rotate(spin * t + a);
+      g.fillStyle = col || P.accent; g.strokeStyle = P.edge; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, -sc); g.lineTo(sc * 0.8, 0); g.lineTo(0, sc); g.lineTo(-sc * 0.8, 0); g.closePath();
+      g.fill(); g.stroke();
+    }, layer);
+  }
+}
+
+// Accent telemetry ticks pointing outward cleanly.
+function ticks(x, y, { n = 4, r = 14, len = 10, dir = -Math.PI / 2, life = 0.35, fan = 0.45, col, layer } = {}) {
+  add(life, (k) => {
+    const a = out(clamp(k / 0.5)), b = inn(clamp((k - 0.4) / 0.6));
+    g.globalAlpha = 1 - k * 0.8; g.strokeStyle = col || P.accent; g.lineWidth = 2;
+    g.beginPath();
+    for (let i = 0; i < n; i++) {
+      const an = dir + (i - (n - 1) / 2) * fan, r0 = r + len * b * 1.2, r1 = r + len * a * 1.2;
+      if (r1 - r0 < 0.8) continue;
+      g.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); g.lineTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1);
+    }
+    g.stroke();
+  }, layer);
+}
+
+// Floating boxed HUD notice tag: e.g. "[LOCKED]", "[CONFIRMED]", "[+XP]".
+function notice(label, x, y, { life = 0.85, col, layer } = {}) {
+  const txt = `[${String(label || '').toUpperCase()}]`;
+  add(life, (k) => {
+    const enter = out(clamp(k / 0.18)), exit = 1 - inn(clamp((k - 0.72) / 0.28)), py = y - k * 14;
+    g.globalAlpha = exit;
+    g.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const tw = g.measureText(txt).width, pw = tw + 16, ph = 22;
+    g.translate(x, py); g.scale(0.85 + 0.15 * enter, 0.85 + 0.15 * enter);
+    g.fillStyle = P.surface; g.strokeStyle = col || P.edge; g.lineWidth = 1.4;
+    if (P.glow !== 'transparent') { g.shadowColor = col || P.accent; g.shadowBlur = 10; }
+    g.fillRect(-pw / 2, -ph / 2, pw, ph); g.strokeRect(-pw / 2, -ph / 2, pw, ph);
+    g.shadowBlur = 0; g.fillStyle = col || P.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(txt, 0, 0.5);
+  }, layer);
+}
+
+function setPalette(next) { if (!next) return; Object.assign(P, next); }
+
+// Opt-in synthesized Web Audio HUD cues (zero external files; off by default).
+let ac = null;
+function playSfx(name) {
+  if (!api.sound || calm) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!ac) ac = new AC();
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, outNode = ac.destination;
+    const tone = (type, f0, f1, dur, vol, delay = 0) => {
+      const o = ac.createOscillator(), gn = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t + delay); o.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + delay + dur);
+      gn.gain.setValueAtTime(vol, t + delay); gn.gain.exponentialRampToValueAtTime(0.001, t + delay + dur);
+      o.connect(gn); gn.connect(outNode); o.start(t + delay); o.stop(t + delay + dur);
+    };
+    if (name === 'tick') { tone('triangle', 1480, 920, 0.04, 0.08); }
+    else if (name === 'lock') { tone('sine', 660, 990, 0.07, 0.1); tone('triangle', 1320, 1480, 0.05, 0.06, 0.04); }
+    else if (name === 'scan') { tone('sine', 420, 1180, 0.14, 0.08); }
+    else if (name === 'complete') { tone('sine', 523.25, 659.25, 0.1, 0.12); tone('sine', 783.99, 1046.5, 0.16, 0.1, 0.07); }
+    else if (name === 'levelup') { tone('triangle', 440, 880, 0.16, 0.12); tone('sine', 880, 1320, 0.24, 0.11, 0.09); }
+    else if (name === 'error') { tone('sawtooth', 210, 130, 0.14, 0.09); tone('sawtooth', 180, 110, 0.16, 0.09, 0.08); }
+  } catch {}
+}
+
+// Helpers for components.
+const at = (el, fx = 0.5, fy = 0.5) => { const b = el.getBoundingClientRect(); return { x: b.left + scrollX + b.width * fx, y: b.top + scrollY + b.height * fy, w: b.width, h: b.height }; };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function pressy(el, { low = 0.96, k = 580, d = 32 } = {}) {
+  const s = new Spring(1, k, d);
+  el.addEventListener('pointerdown', () => { if (!el.disabled) s.to = low; });
+  for (const e of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) el.addEventListener(e, () => { s.to = 1; });
+  return { s, step(dt) { const v = s.step(dt); el.style.transform = Math.abs(v - 1) < 0.001 && Math.abs(s.v) < 0.01 ? '' : `scale(${v.toFixed(4)})`; } };
+}
+function nextFramePos(el, cb) {
+  requestAnimationFrame(() => cb(at(el)));
+}
+
+const BASE_CSS = `:host{display:inline-block;position:relative;isolation:isolate;vertical-align:middle;color:var(--mc-ink);font:500 14.5px/1.45 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+:host([hidden]){display:none}*{box-sizing:border-box}button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--mc-acc);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+canvas.back{position:absolute;left:-140px;top:-140px;width:calc(100% + 280px);height:calc(100% + 280px);pointer-events:none;z-index:-1}`;
+
+class Base extends HTMLElement {
+  constructor() { super(); this.root = this.attachShadow({ mode: 'open', delegatesFocus: !!this.constructor.delegates }); if (this.constructor.formAssociated) this.internals = this.attachInternals(); }
+  connectedCallback() {
+    if (!this.ready && this.constructor.fromChildren && document.readyState === 'loading') {
+      if (!this.waiting) { this.waiting = true; document.addEventListener('DOMContentLoaded', () => { this.waiting = false; if (this.isConnected) this.connectedCallback(); }, { once: true }); }
+      return;
+    }
+    if (!this.ready) { this.ready = true; this.root.innerHTML = `<style>${BASE_CSS}${this.constructor.css || ''}</style>${this.render()}`; this.setup(); }
+    this.tickFn ||= (dt) => this.frame(dt); frames.add(this.tickFn); start();
+  }
+  disconnectedCallback() { frames.delete(this.tickFn); }
+  $(s) { return this.root.querySelector(s); }
+  $$(s) { return [...this.root.querySelectorAll(s)]; }
+  render() { return ''; } setup() {} frame() {}
+  backLayer() { const c = document.createElement('canvas'); c.className = 'back'; c.setAttribute('aria-hidden', 'true'); this.root.prepend(c); return backLayer(c); }
+  emit(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, composed: true, detail })); }
+}
+const define = (tag, cls) => { if (!customElements.get(tag)) customElements.define(tag, cls); };
+
+const api = window.MonarchFX = {
+  version: 1, paused: false, speed: 1, sound: false,
+  get P() { return P; }, get calm() { return calm; }, get now() { return now; },
+  TAU, clamp, lerp, rnd, Spring, setPalette, playSfx,
+  advance, later, persist,
+  ring, sparks, brackets, scan, shards, ticks, notice,
+  at, esc, pressy, nextFramePos, Base, define,
+};
+})();
+// <<< monarch core
+component(window.MonarchFX);
+})();

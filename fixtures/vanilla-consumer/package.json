@@ -1,0 +1,13 @@
+{
+  "name": "monarch-vanilla-consumer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@monarch/core": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --input-type=module -e \"import { createMonarchFX, createSpring } from '@monarch/core'; const s = createSpring({ initialValue: 0, target: 10 }); const fx = createMonarchFX(); fx.play('ring', { duration: 100 }); fx.advance(0.15); fx.destroy(); if (s.step(0.016).value <= 0) process.exit(1); console.log('vanilla-consumer: OK');\""
+  }
+}

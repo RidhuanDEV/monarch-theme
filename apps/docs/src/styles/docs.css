@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@monarch/core/tailwind.css';
+@import '@monarch/react/styles.css';
+
+@layer base {
+  html {
+    background-color: var(--mc-background);
+    color: var(--mc-foreground);
+    font-family: var(--mc-font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--mc-background);
+    color: var(--mc-foreground);
+    overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.docs-prose h2 {
+  scroll-margin-top: 5rem;
+}
+
+.docs-prose h3 {
+  scroll-margin-top: 5rem;
+}
+
+.shiki-wrap pre {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  font-family: var(--mc-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  background: transparent !important;
+}
+
+.shiki-wrap .line::before {
+  content: counter(step);
+  counter-increment: step;
+  display: inline-block;
+  width: 2rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--mc-muted-foreground);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.shiki-wrap code {
+  counter-reset: step;
+}

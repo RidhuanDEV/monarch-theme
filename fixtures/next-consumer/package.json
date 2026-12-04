@@ -1,0 +1,21 @@
+{
+  "name": "monarch-next-consumer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@monarch/core": "workspace:*",
+    "@monarch/react": "workspace:*",
+    "lucide-react": "1.87.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --input-type=module -e \"import { readFileSync } from 'node:fs'; import { resolve } from 'node:path'; const built = readFileSync(resolve('../../packages/react/dist/index.js'), 'utf8'); if (!built.startsWith('\\'use client\\'') && !built.startsWith('\\\"use client\\\"')) { console.error('Missing use client directive'); process.exit(1); } console.log('next-consumer: OK (use client directive preserved)');\""
+  }
+}

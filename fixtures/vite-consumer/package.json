@@ -1,0 +1,21 @@
+{
+  "name": "monarch-vite-consumer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@monarch/core": "workspace:*",
+    "@monarch/react": "workspace:*",
+    "lucide-react": "1.87.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --input-type=module -e \"import * as reactPkg from '@monarch/react'; if (!reactPkg.Button || !reactPkg.Select || !reactPkg.Popover || !reactPkg.Dialog) process.exit(1); console.log('vite-consumer: OK');\""
+  }
+}

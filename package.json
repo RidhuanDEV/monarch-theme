@@ -1,17 +1,51 @@
 {
-  "name": "monarch-theme",
-  "version": "1.0.0",
-  "description": "Zero-dependency Solo Leveling System HUD Web Components with canvas VFX rings, sparks, corner lock-ons, and keyboard/form accessibility.",
+  "name": "monarch-theme-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monarch Theme — Open-source Design System, Framework-agnostic VFX Core, React Component Ecosystem, and Registry.",
   "type": "module",
   "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/RidhuanDEV/monarch-theme.git"
   },
-  "types": "types-monarch-theme.d.ts",
   "scripts": {
-    "build": "node tools/build.mjs",
-    "check": "node tools/build.mjs --check",
-    "test": "node tools/test.mjs"
+    "dev": "pnpm --filter @monarch/docs dev",
+    "build": "pnpm build:core && pnpm build:react && pnpm build:cli && pnpm build:registry && pnpm build:docs",
+    "build:core": "pnpm --filter @monarch/core build",
+    "build:react": "pnpm --filter @monarch/react build",
+    "build:cli": "pnpm --filter monarch-ui build",
+    "build:registry": "tsx scripts/build-registry.ts && tsx scripts/validate-registry.ts && tsx scripts/generate-docs.ts",
+    "build:docs": "pnpm --filter @monarch/docs build",
+    "validate:registry": "tsx scripts/validate-registry.ts && tsx scripts/generate-docs.ts --check",
+    "verify:distribution": "tsx scripts/verify-distribution.ts",
+    "typecheck": "pnpm -r typecheck && tsc --noEmit -p scripts/tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,css,json,md}\" \"apps/docs/src/**/*.{ts,tsx,css}\" \"apps/docs/tests/**/*.{ts,tsx}\" \"fixtures/**/*.{ts,tsx,css,json,md}\" \"scripts/**/*.ts\" \"registry/metadata/*.json\" \"docs/**/*.md\" \"*.{js,json,yaml}\"",
+    "format:check": "prettier --check \"packages/**/*.{ts,tsx,css,json,md}\" \"apps/docs/src/**/*.{ts,tsx,css}\" \"apps/docs/tests/**/*.{ts,tsx}\" \"fixtures/**/*.{ts,tsx,css,json,md}\" \"scripts/**/*.ts\" \"registry/metadata/*.json\" \"docs/**/*.md\" \"*.{js,json,yaml}\"",
+    "test": "pnpm -r test",
+    "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm verify:distribution",
+    "changeset": "changeset",
+    "wc:build": "node tools/build.mjs",
+    "wc:check": "node tools/build.mjs --check",
+    "wc:test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "happy-dom": "21.0.4",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
   }
 }

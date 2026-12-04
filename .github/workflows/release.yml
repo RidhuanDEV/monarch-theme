@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run verification and pack dry-run without publishing to npm'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    name: Governed Changesets Release
+    runs-on: ubuntu-latest
+    environment: release-approval
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify full workspace and registry before release
+        run: |
+          pnpm check
+          pnpm validate:registry
+          pnpm wc:check
+          pnpm wc:test
+
+      - name: Dry-run package tarballs
+        if: ${{ inputs.dry_run == true }}
+        run: |
+          pnpm --filter @monarch/core pack --dry-run
+          pnpm --filter @monarch/react pack --dry-run
+          pnpm --filter monarch-ui pack --dry-run
+
+      - name: Create Release PR or Publish via Changesets
+        if: ${{ inputs.dry_run == false }}
+        uses: changesets/action@v1
+        with:
+          publish: pnpm release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

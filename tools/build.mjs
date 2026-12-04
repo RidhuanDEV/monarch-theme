@@ -16,7 +16,7 @@ const START = '// >>> monarch core (copied from core.js by tools/build.mjs: edit
 const END = '// <<< monarch core';
 
 const files = readdirSync(root)
-  .filter((f) => f.endsWith('.js') && f !== 'core.js')
+  .filter((f) => f.endsWith('.js') && f !== 'core.js' && !f.endsWith('.config.js'))
   .sort();
 
 let drifted = 0;

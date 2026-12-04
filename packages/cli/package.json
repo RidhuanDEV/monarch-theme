@@ -1,0 +1,21 @@
+{
+  "name": "monarch-ui",
+  "version": "0.1.0",
+  "description": "CLI for initializing Monarch Theme and installing open-source components from @monarch registry.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "monarch-ui": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

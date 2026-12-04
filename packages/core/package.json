@@ -1,0 +1,46 @@
+{
+  "name": "@monarch/core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic Monarch Design System CSS tokens, Spring Physics, Canvas 2D VFX, and opt-in Web Audio engine.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/monarch.css",
+    "./monarch.css": "./dist/monarch.css",
+    "./tailwind.css": "./dist/monarch-tailwind.css",
+    "./fx": {
+      "types": "./dist/monarch-fx.d.ts",
+      "import": "./dist/monarch-fx.js"
+    },
+    "./spring": {
+      "types": "./dist/spring.d.ts",
+      "import": "./dist/spring.js"
+    },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "import": "./dist/audio.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

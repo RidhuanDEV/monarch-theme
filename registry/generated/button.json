@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Monarch HUD button supporting 7 variants (including monarch corner-bracket style), 4 sizes, loading state, and optional VFX/SFX.",
+  "categories": [
+    "actions"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@monarch/monarch-provider"
+  ],
+  "files": [
+    {
+      "path": "components/ui/button.tsx",
+      "target": "components/ui/button.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport {\n  forwardRef,\n  useCallback,\n  useRef,\n  type ButtonHTMLAttributes,\n  type ForwardedRef,\n  type MouseEvent,\n} from 'react';\n\nimport { useMonarchOptional } from '@/hooks/use-monarch';\nimport { cn } from '@/lib/monarch/cn';\n\nexport type ButtonVariant =\n  'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link' | 'monarch';\n\nexport type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';\nexport type ButtonVfxMode = boolean | 'brackets' | 'ring' | 'sparks' | 'scan';\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  readonly variant?: ButtonVariant;\n  readonly size?: ButtonSize;\n  readonly loading?: boolean;\n  /** Optional interaction VFX (defaults to `'brackets'` on `monarch` variant, `false` otherwise). */\n  readonly vfx?: ButtonVfxMode;\n  /** Optional opt-in SFX cue when global audio is enabled in `MonarchProvider`. */\n  readonly sfx?: boolean;\n}\n\nfunction assignRef<T>(ref: ForwardedRef<T> | undefined, value: T | null): void {\n  if (!ref) return;\n  if (typeof ref === 'function') {\n    ref(value);\n  } else {\n    ref.current = value;\n  }\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {\n  const {\n    variant = 'default',\n    size = 'md',\n    loading = false,\n    disabled = false,\n    vfx,\n    sfx = false,\n    type = 'button',\n    className,\n    onClick,\n    children,\n    ...rest\n  } = props;\n\n  const monarch = useMonarchOptional();\n  const localRef = useRef<HTMLButtonElement | null>(null);\n  const isDisabled = disabled || loading;\n\n  const setRefs = useCallback(\n    (node: HTMLButtonElement | null) => {\n      localRef.current = node;\n      assignRef(ref, node);\n    },\n    [ref],\n  );\n\n  const handleClick = (event: MouseEvent<HTMLButtonElement>): void => {\n    if (isDisabled) {\n      event.preventDefault();\n      return;\n    }\n\n    const target = localRef.current;\n    const effectiveVfx = vfx ?? (variant === 'monarch' ? 'brackets' : false);\n    if (effectiveVfx && target && monarch) {\n      const effectName = effectiveVfx === true ? 'brackets' : effectiveVfx;\n      monarch.playVfx(effectName, { target });\n      if (variant === 'monarch' && effectName === 'brackets') {\n        monarch.playVfx('scan', { target, duration: 280 });\n      }\n    }\n\n    if (sfx && monarch) {\n      monarch.playSfx(variant === 'destructive' ? 'error' : 'click');\n    }\n\n    onClick?.(event);\n  };\n\n  return (\n    <button\n      {...rest}\n      ref={setRefs}\n      type={type}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      data-state={loading ? 'loading' : isDisabled ? 'disabled' : 'idle'}\n      className={cn(className)}\n      onClick={handleClick}\n    >\n      {loading ? <span aria-hidden=\"true\" data-slot=\"button-spinner\" /> : null}\n      {children}\n    </button>\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable",
+    "namespace": "@monarch"
+  }
+}

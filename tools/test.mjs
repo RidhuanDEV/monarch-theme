@@ -29,7 +29,9 @@ const coreSrc = readFileSync(join(root, 'core.js'), 'utf8').trimEnd();
 const START = '// >>> monarch core (copied from core.js by tools/build.mjs: edit core.js, not this block)';
 const END = '// <<< monarch core';
 
-const jsFiles = readdirSync(root).filter((f) => f.endsWith('.js') && f !== 'core.js').sort();
+const jsFiles = readdirSync(root)
+  .filter((f) => f.endsWith('.js') && f !== 'core.js' && !f.endsWith('.config.js'))
+  .sort();
 for (const file of jsFiles) {
   const src = readFileSync(join(root, file), 'utf8');
   const sIdx = src.indexOf(START);

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+pnpm-lock.yaml
+*.html
+*.js
+tools/
+plan.md
+registry/generated/
+apps/docs/src/generated/
+apps/docs/public/r/

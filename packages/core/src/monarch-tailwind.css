@@ -1,0 +1,43 @@
+/**
+ * Optional Tailwind CSS v4 token mapping for @monarch/core.
+ *
+ * Uses dedicated `mc-*` utility keys so importing this file into an existing
+ * Tailwind or shadcn/ui project never overrides global `--color-background`
+ * or `--color-primary` tokens.
+ */
+@import './monarch.css';
+
+@theme inline {
+  --color-mc-background: var(--mc-background);
+  --color-mc-foreground: var(--mc-foreground);
+  --color-mc-surface: var(--mc-surface);
+  --color-mc-surface-hover: var(--mc-surface-hover);
+  --color-mc-card: var(--mc-card);
+  --color-mc-card-foreground: var(--mc-card-foreground);
+  --color-mc-popover: var(--mc-popover);
+  --color-mc-popover-foreground: var(--mc-popover-foreground);
+  --color-mc-primary: var(--mc-primary);
+  --color-mc-primary-foreground: var(--mc-primary-foreground);
+  --color-mc-secondary: var(--mc-secondary);
+  --color-mc-secondary-foreground: var(--mc-secondary-foreground);
+  --color-mc-muted: var(--mc-muted);
+  --color-mc-muted-foreground: var(--mc-muted-foreground);
+  --color-mc-accent: var(--mc-accent);
+  --color-mc-accent-foreground: var(--mc-accent-foreground);
+  --color-mc-border: var(--mc-border);
+  --color-mc-input: var(--mc-input);
+  --color-mc-ring: var(--mc-ring);
+  --color-mc-destructive: var(--mc-destructive);
+  --color-mc-destructive-foreground: var(--mc-destructive-foreground);
+  --color-mc-success: var(--mc-success);
+  --color-mc-success-foreground: var(--mc-success-foreground);
+  --color-mc-warning: var(--mc-warning);
+  --color-mc-warning-foreground: var(--mc-warning-foreground);
+  --color-mc-info: var(--mc-info);
+  --color-mc-info-foreground: var(--mc-info-foreground);
+
+  --font-mc-sans: var(--mc-font-sans);
+  --font-mc-display: var(--mc-font-display);
+  --font-mc-mono: var(--mc-font-mono);
+  --radius-mc: var(--mc-radius);
+}

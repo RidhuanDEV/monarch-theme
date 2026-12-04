@@ -1,0 +1,163 @@
+{
+  "namespace": "@monarch",
+  "homepage": "https://github.com/RidhuanDEV/monarch-theme",
+  "version": "0.1.0",
+  "items": [
+    {
+      "name": "monarch-core",
+      "type": "registry:lib",
+      "title": "Monarch Core Engine",
+      "description": "Framework-agnostic Monarch CSS tokens (--mc-*), Spring Physics, Canvas 2D VFX primitives, and opt-in Web Audio synthesizer.",
+      "categories": ["core", "engine"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "packages/core/src/monarch.css",
+          "path": "lib/monarch/monarch.css",
+          "target": "lib/monarch/monarch.css",
+          "type": "registry:style"
+        },
+        {
+          "source": "packages/core/src/spring.ts",
+          "path": "lib/monarch/core/spring.ts",
+          "target": "lib/monarch/core/spring.ts",
+          "type": "registry:lib"
+        },
+        {
+          "source": "packages/core/src/theme.ts",
+          "path": "lib/monarch/core/theme.ts",
+          "target": "lib/monarch/core/theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "source": "packages/core/src/audio.ts",
+          "path": "lib/monarch/core/audio.ts",
+          "target": "lib/monarch/core/audio.ts",
+          "type": "registry:lib"
+        },
+        {
+          "source": "packages/core/src/monarch-fx.ts",
+          "path": "lib/monarch/core/monarch-fx.ts",
+          "target": "lib/monarch/core/monarch-fx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "source": "packages/core/src/index.ts",
+          "path": "lib/monarch/core/index.ts",
+          "target": "lib/monarch/core/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "monarch-provider",
+      "type": "registry:component",
+      "title": "Monarch Provider & Hooks",
+      "description": "React theme, motion, VFX, and opt-in SFX context provider with SSR-safe hydration and component stylesheet.",
+      "categories": ["core", "provider"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": ["@monarch/monarch-core"],
+      "files": [
+        {
+          "source": "packages/react/src/lib/cn.ts",
+          "path": "lib/monarch/cn.ts",
+          "target": "lib/monarch/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "source": "packages/react/src/styles/components.css",
+          "path": "lib/monarch/components.css",
+          "target": "lib/monarch/components.css",
+          "type": "registry:style"
+        },
+        {
+          "source": "packages/react/src/providers/monarch-provider.tsx",
+          "path": "components/monarch/monarch-provider.tsx",
+          "target": "components/monarch/monarch-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "source": "packages/react/src/hooks/use-monarch.ts",
+          "path": "hooks/use-monarch.ts",
+          "target": "hooks/use-monarch.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Monarch HUD button supporting 7 variants (including monarch corner-bracket style), 4 sizes, loading state, and optional VFX/SFX.",
+      "categories": ["actions"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/button.tsx",
+          "path": "components/ui/button.tsx",
+          "target": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Top-Layer Popover API floating surface with viewport collision handling, Escape dismissal, and focus restoration.",
+      "categories": ["overlays"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/popover.tsx",
+          "path": "components/ui/popover.tsx",
+          "target": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible compound Select with Top-Layer listbox, full keyboard navigation, disabled options, error state, and native HTML form integration.",
+      "categories": ["forms"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/select.tsx",
+          "path": "components/ui/select.tsx",
+          "target": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible modal Dialog built on native <dialog>.showModal() with focus trap, focus restoration, Escape handling, and scroll locking.",
+      "categories": ["overlays"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/dialog.tsx",
+          "path": "components/ui/dialog.tsx",
+          "target": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

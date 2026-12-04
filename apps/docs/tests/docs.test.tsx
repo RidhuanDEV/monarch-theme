@@ -1,0 +1,153 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { App } from '@/app/App';
+import { REGISTRY_ITEMS } from '@/generated/registry-data';
+import { SIDEBAR_NAV } from '@/lib/navigation';
+
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+  document.documentElement.removeAttribute('data-motion');
+  vi.restoreAllMocks();
+});
+
+function renderRoute(initialEntry: string) {
+  return render(
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe('Monarch Docs Application', () => {
+  it('renders homepage with interactive components and core CTAs', () => {
+    renderRoute('/');
+    expect(screen.getByRole('heading', { name: /own the source/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /get started/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /browse components/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /execute action/i })).toBeTruthy();
+  });
+
+  it('renders every route linked in SIDEBAR_NAV without 404 or missing guide errors', () => {
+    const hrefs = SIDEBAR_NAV.flatMap((section) => section.items.map((item) => item.href));
+    expect(hrefs.length).toBeGreaterThan(10);
+
+    for (const href of hrefs) {
+      renderRoute(href);
+      expect(screen.queryByRole('heading', { name: /page not found/i })).toBeNull();
+      expect(screen.queryByRole('heading', { name: /guide not found/i })).toBeNull();
+      expect(screen.queryByRole('heading', { name: /component not found/i })).toBeNull();
+      cleanup();
+    }
+  });
+
+  it('opens global Cmd+K search palette, filters items, and navigates to Dialog docs', async () => {
+    const user = userEvent.setup();
+    renderRoute('/');
+
+    await user.keyboard('{Control>}k{/Control}');
+    const searchInput = await screen.findByRole('searchbox', { name: /search documentation/i });
+    await user.type(searchInput, 'dialog');
+
+    const dialogResult = await screen.findByRole('option', { name: /dialog/i });
+    await user.click(dialogResult);
+
+    expect(await screen.findByRole('heading', { level: 1, name: /^dialog$/i })).toBeTruthy();
+  });
+
+  it('persists package manager selection and switches ComponentPreview Preview/Code + Copy', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    renderRoute('/components/button');
+
+    const bunBtn = screen.getByRole('button', { name: /^bun$/i });
+    await user.click(bunBtn);
+    expect(window.localStorage.getItem('monarch-docs-pm')).toBe('bun');
+    expect(screen.getByText(/bunx --bun shadcn@latest add @monarch\/button/i)).toBeTruthy();
+
+    const codeTabs = screen.getAllByRole('tab', { name: /^code$/i });
+    const firstCodeTab = codeTabs[0];
+    expect(firstCodeTab).toBeTruthy();
+    if (firstCodeTab) {
+      await user.click(firstCodeTab);
+    }
+
+    const copyButtons = screen.getAllByRole('button', { name: /copy example code/i });
+    const firstCopyBtn = copyButtons[0];
+    expect(firstCopyBtn).toBeTruthy();
+    if (firstCopyBtn) {
+      await user.click(firstCopyBtn);
+    }
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalled();
+    });
+  });
+
+  it('cycles theme mode and persists choice in Theme Playground', async () => {
+    const user = userEvent.setup();
+    renderRoute('/themes');
+
+    const emeraldPreset = screen.getByRole('button', { name: /emerald/i });
+    await user.click(emeraldPreset);
+    expect(screen.getAllByText(/#34d399/i).length).toBeGreaterThanOrEqual(2);
+
+    const saveBtn = screen.getByRole('button', { name: /^save$/i });
+    await user.click(saveBtn);
+    expect(window.localStorage.getItem('monarch-docs-custom-theme-v1')).toContain('Emerald');
+
+    const themeToggle = screen.getByRole('button', { name: /switch theme/i });
+    await user.click(themeToggle);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+  });
+
+  it('renders all 8 primitives in Effect Playground and triggers spring cleanly', async () => {
+    const user = userEvent.setup();
+    renderRoute('/engine/playground');
+
+    for (const primitive of [
+      'brackets',
+      'ring',
+      'sparks',
+      'scan',
+      'shards',
+      'ticks',
+      'notice',
+      'spring',
+    ]) {
+      expect(screen.getByRole('button', { name: primitive })).toBeTruthy();
+    }
+
+    await user.click(screen.getByRole('button', { name: 'spring' }));
+    await user.click(screen.getByRole('button', { name: /^play$/i }));
+    expect(screen.getByText(/spring scalar output/i)).toBeTruthy();
+  });
+
+  it('ships valid static /r/*.json registry files matching generated REGISTRY_ITEMS', () => {
+    const publicRegistryDir = resolve(import.meta.dirname, '..', 'public', 'r');
+    const indexPath = resolve(publicRegistryDir, 'registry.json');
+    expect(existsSync(indexPath)).toBe(true);
+
+    const parsedIndex: unknown = JSON.parse(readFileSync(indexPath, 'utf8'));
+    expect(typeof parsedIndex).toBe('object');
+    expect(parsedIndex).not.toBeNull();
+
+    for (const item of REGISTRY_ITEMS) {
+      const itemPath = resolve(publicRegistryDir, `${item.name}.json`);
+      expect(existsSync(itemPath)).toBe(true);
+      const raw = readFileSync(itemPath, 'utf8');
+      expect(raw.length).toBeGreaterThan(20);
+    }
+  });
+});

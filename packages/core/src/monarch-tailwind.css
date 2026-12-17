@@ -11,11 +11,13 @@
   --color-mc-background: var(--mc-background);
   --color-mc-foreground: var(--mc-foreground);
   --color-mc-surface: var(--mc-surface);
+  --color-mc-surface-elevated: var(--mc-surface-elevated);
   --color-mc-surface-hover: var(--mc-surface-hover);
   --color-mc-card: var(--mc-card);
   --color-mc-card-foreground: var(--mc-card-foreground);
   --color-mc-popover: var(--mc-popover);
   --color-mc-popover-foreground: var(--mc-popover-foreground);
+  --color-mc-overlay: var(--mc-overlay);
   --color-mc-primary: var(--mc-primary);
   --color-mc-primary-foreground: var(--mc-primary-foreground);
   --color-mc-secondary: var(--mc-secondary);
@@ -35,6 +37,14 @@
   --color-mc-warning-foreground: var(--mc-warning-foreground);
   --color-mc-info: var(--mc-info);
   --color-mc-info-foreground: var(--mc-info-foreground);
+  --color-mc-chart-1: var(--mc-chart-1);
+  --color-mc-chart-2: var(--mc-chart-2);
+  --color-mc-chart-3: var(--mc-chart-3);
+  --color-mc-chart-4: var(--mc-chart-4);
+  --color-mc-chart-5: var(--mc-chart-5);
+  --color-mc-chart-6: var(--mc-chart-6);
+  --color-mc-chart-7: var(--mc-chart-7);
+  --color-mc-chart-8: var(--mc-chart-8);
 
   --font-mc-sans: var(--mc-font-sans);
   --font-mc-display: var(--mc-font-display);

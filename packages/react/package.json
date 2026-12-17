@@ -15,9 +15,61 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/components.css",
+    "./accordion": {
+      "types": "./dist/components/accordion.d.ts",
+      "import": "./dist/components/accordion.js"
+    },
     "./button": {
       "types": "./dist/components/button.d.ts",
       "import": "./dist/components/button.js"
+    },
+    "./card": {
+      "types": "./dist/components/card.d.ts",
+      "import": "./dist/components/card.js"
+    },
+    "./charts": {
+      "types": "./dist/components/charts.d.ts",
+      "import": "./dist/components/charts.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox.d.ts",
+      "import": "./dist/components/checkbox.js"
+    },
+    "./data-table": {
+      "types": "./dist/components/data-table.d.ts",
+      "import": "./dist/components/data-table.js"
+    },
+    "./enterprise": {
+      "types": "./dist/components/enterprise.d.ts",
+      "import": "./dist/components/enterprise.js"
+    },
+    "./forms": {
+      "types": "./dist/components/advanced-forms.d.ts",
+      "import": "./dist/components/advanced-forms.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog.d.ts",
+      "import": "./dist/components/dialog.js"
+    },
+    "./feedback": {
+      "types": "./dist/components/feedback.d.ts",
+      "import": "./dist/components/feedback.js"
+    },
+    "./input": {
+      "types": "./dist/components/input.d.ts",
+      "import": "./dist/components/input.js"
+    },
+    "./layout": {
+      "types": "./dist/components/layout.d.ts",
+      "import": "./dist/components/layout.js"
+    },
+    "./navigation": {
+      "types": "./dist/components/navigation.d.ts",
+      "import": "./dist/components/navigation.js"
+    },
+    "./overlays": {
+      "types": "./dist/components/overlays.d.ts",
+      "import": "./dist/components/overlays.js"
     },
     "./popover": {
       "types": "./dist/components/popover.d.ts",
@@ -27,13 +79,25 @@
       "types": "./dist/components/select.d.ts",
       "import": "./dist/components/select.js"
     },
-    "./dialog": {
-      "types": "./dist/components/dialog.d.ts",
-      "import": "./dist/components/dialog.js"
+    "./tabs": {
+      "types": "./dist/components/tabs.d.ts",
+      "import": "./dist/components/tabs.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast.d.ts",
+      "import": "./dist/components/toast.js"
+    },
+    "./typography": {
+      "types": "./dist/components/typography.d.ts",
+      "import": "./dist/components/typography.js"
     },
     "./provider": {
       "types": "./dist/providers/monarch-provider.d.ts",
       "import": "./dist/providers/monarch-provider.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/use-monarch-hooks.d.ts",
+      "import": "./dist/hooks/use-monarch-hooks.js"
     }
   },
   "files": [

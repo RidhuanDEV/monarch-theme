@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography",
+  "type": "registry:ui",
+  "title": "Typography",
+  "description": "Semantic Text, Heading, Code, Kbd, and Blockquote typography primitives with truncation, line-clamping, and tabular numerals.",
+  "categories": [
+    "typography"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@monarch/monarch-provider"
+  ],
+  "files": [
+    {
+      "path": "components/ui/typography.tsx",
+      "target": "components/ui/typography.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport { forwardRef, type HTMLAttributes, type ReactNode } from 'react';\n\nimport { cn } from '@/lib/monarch/cn';\n\nexport type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';\nexport type TextTone =\n  'default' | 'muted' | 'primary' | 'accent' | 'success' | 'warning' | 'destructive';\nexport type TextWeight = 'normal' | 'medium' | 'semibold' | 'bold';\n\nexport interface TextProps extends HTMLAttributes<HTMLParagraphElement> {\n  readonly as?: 'p' | 'span' | 'div' | 'caption';\n  readonly size?: TextSize;\n  readonly tone?: TextTone;\n  readonly weight?: TextWeight;\n  readonly mono?: boolean;\n  readonly truncate?: boolean;\n  readonly lineClamp?: 1 | 2 | 3 | 4;\n  readonly tabularNums?: boolean;\n}\n\nexport const Text = forwardRef<HTMLParagraphElement, TextProps>(function Text(\n  {\n    as = 'p',\n    size = 'base',\n    tone = 'default',\n    weight = 'normal',\n    mono = false,\n    truncate = false,\n    lineClamp,\n    tabularNums = false,\n    className,\n    style,\n    ...props\n  },\n  ref,\n) {\n  const mergedStyle =\n    lineClamp !== undefined\n      ? {\n          ...style,\n          display: '-webkit-box',\n          WebkitLineClamp: lineClamp,\n          WebkitBoxOrient: 'vertical' as const,\n          overflow: 'hidden',\n        }\n      : style;\n\n  const commonProps = {\n    'data-slot': 'text',\n    'data-size': size,\n    'data-tone': tone,\n    'data-weight': weight,\n    'data-mono': mono ? 'true' : undefined,\n    className: cn(\n      truncate ? 'mc-truncate' : undefined,\n      tabularNums ? 'mc-tabular-nums' : undefined,\n      className,\n    ),\n    style: mergedStyle,\n    ...props,\n  };\n\n  if (as === 'span') return <span {...commonProps} />;\n  if (as === 'div') return <div {...commonProps} />;\n  return <p ref={ref} {...commonProps} />;\n});\n\nexport type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;\nexport type HeadingSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';\n\nexport interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {\n  readonly level?: HeadingLevel;\n  readonly size?: HeadingSize;\n  readonly display?: boolean;\n}\n\nconst DEFAULT_HEADING_SIZE: Readonly<Record<HeadingLevel, HeadingSize>> = {\n  1: '3xl',\n  2: '2xl',\n  3: 'xl',\n  4: 'lg',\n  5: 'md',\n  6: 'sm',\n};\n\nexport const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Heading(\n  { level = 2, size, display = true, className, ...props },\n  ref,\n) {\n  const resolvedSize = size ?? DEFAULT_HEADING_SIZE[level];\n  const commonProps = {\n    ref,\n    'data-slot': 'heading',\n    'data-size': resolvedSize,\n    'data-display': display ? 'true' : undefined,\n    className: cn(className),\n    ...props,\n  };\n\n  switch (level) {\n    case 1:\n      return <h1 {...commonProps} />;\n    case 2:\n      return <h2 {...commonProps} />;\n    case 3:\n      return <h3 {...commonProps} />;\n    case 4:\n      return <h4 {...commonProps} />;\n    case 5:\n      return <h5 {...commonProps} />;\n    case 6:\n      return <h6 {...commonProps} />;\n  }\n});\n\nexport interface CodeProps extends HTMLAttributes<HTMLElement> {\n  readonly block?: boolean;\n}\n\nexport const Code = forwardRef<HTMLElement, CodeProps>(function Code(\n  { block = false, className, children, ...props },\n  ref,\n) {\n  if (block) {\n    return (\n      <pre data-slot=\"code-block\" className={cn(className)}>\n        <code ref={ref} {...props}>\n          {children}\n        </code>\n      </pre>\n    );\n  }\n  return (\n    <code ref={ref} data-slot=\"inline-code\" className={cn(className)} {...props}>\n      {children}\n    </code>\n  );\n});\n\nexport interface KbdProps extends HTMLAttributes<HTMLElement> {\n  readonly keys?: readonly string[];\n  readonly children?: ReactNode;\n}\n\nexport const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd(\n  { keys, className, children, ...props },\n  ref,\n) {\n  if (keys && keys.length > 0) {\n    return (\n      <span data-slot=\"kbd-group\" className={cn(className)}>\n        {keys.map((key, idx) => (\n          <kbd key={`${key}-${String(idx)}`} data-slot=\"kbd\">\n            {key}\n          </kbd>\n        ))}\n      </span>\n    );\n  }\n  return (\n    <kbd ref={ref} data-slot=\"kbd\" className={cn(className)} {...props}>\n      {children}\n    </kbd>\n  );\n});\n\nexport const Blockquote = forwardRef<HTMLQuoteElement, HTMLAttributes<HTMLQuoteElement>>(\n  function Blockquote({ className, ...props }, ref) {\n    return <blockquote ref={ref} data-slot=\"blockquote\" className={cn(className)} {...props} />;\n  },\n);\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable",
+    "namespace": "@monarch"
+  }
+}

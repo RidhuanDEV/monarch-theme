@@ -1,15 +1,38 @@
+import { lazy, Suspense } from 'react';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 
 import { MonarchProvider } from '@monarch/react';
 
 import { DocsLayout } from '@/layouts/DocsLayout';
 import { DocsPreferencesProvider } from '@/providers/docs-preferences';
-import { ComponentDetailPage } from '@/routes/ComponentDetailPage';
-import { ComponentsIndexPage } from '@/routes/ComponentsIndexPage';
-import { DocGuidePage } from '@/routes/DocGuidePage';
-import { EffectPlaygroundPage } from '@/routes/EffectPlaygroundPage';
 import { HomePage } from '@/routes/HomePage';
-import { ThemePlaygroundPage } from '@/routes/ThemePlaygroundPage';
+
+const ComponentDetailPage = lazy(() =>
+  import('@/routes/ComponentDetailPage').then((m) => ({ default: m.ComponentDetailPage })),
+);
+const ComponentsIndexPage = lazy(() =>
+  import('@/routes/ComponentsIndexPage').then((m) => ({ default: m.ComponentsIndexPage })),
+);
+const DocGuidePage = lazy(() =>
+  import('@/routes/DocGuidePage').then((m) => ({ default: m.DocGuidePage })),
+);
+const EffectPlaygroundPage = lazy(() =>
+  import('@/routes/EffectPlaygroundPage').then((m) => ({ default: m.EffectPlaygroundPage })),
+);
+const ThemePlaygroundPage = lazy(() =>
+  import('@/routes/ThemePlaygroundPage').then((m) => ({ default: m.ThemePlaygroundPage })),
+);
+
+function RouteLoadingFallback() {
+  return (
+    <DocsLayout>
+      <div className="mx-auto flex max-w-4xl items-center gap-3 py-16 text-sm text-[var(--mc-muted-foreground)]">
+        <span data-slot="spinner" data-size="sm" role="status" aria-label="Loading page" />
+        <span>Loading documentation...</span>
+      </div>
+    </DocsLayout>
+  );
+}
 
 function NotFoundPage() {
   return (
@@ -37,16 +60,18 @@ function NotFoundPage() {
 
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/docs" element={<Navigate to="/docs/introduction" replace />} />
-      <Route path="/docs/:slug" element={<DocGuidePage />} />
-      <Route path="/components" element={<ComponentsIndexPage />} />
-      <Route path="/components/:slug" element={<ComponentDetailPage />} />
-      <Route path="/themes" element={<ThemePlaygroundPage />} />
-      <Route path="/engine/playground" element={<EffectPlaygroundPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <Suspense fallback={<RouteLoadingFallback />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/docs" element={<Navigate to="/docs/introduction" replace />} />
+        <Route path="/docs/:slug" element={<DocGuidePage />} />
+        <Route path="/components" element={<ComponentsIndexPage />} />
+        <Route path="/components/:slug" element={<ComponentDetailPage />} />
+        <Route path="/themes" element={<ThemePlaygroundPage />} />
+        <Route path="/engine/playground" element={<EffectPlaygroundPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 

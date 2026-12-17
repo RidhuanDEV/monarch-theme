@@ -7,7 +7,7 @@
       "name": "monarch-core",
       "type": "registry:lib",
       "title": "Monarch Core Engine",
-      "description": "Framework-agnostic Monarch CSS tokens (--mc-*), Spring Physics, Canvas 2D VFX primitives, and opt-in Web Audio synthesizer.",
+      "description": "Framework-agnostic Monarch CSS tokens (--mc-*), theme JSON/WCAG utilities, Spring Physics, Canvas 2D VFX primitives, and opt-in Web Audio synthesizer.",
       "categories": ["core", "engine"],
       "status": "stable",
       "dependencies": [],
@@ -55,7 +55,7 @@
       "name": "monarch-provider",
       "type": "registry:component",
       "title": "Monarch Provider & Hooks",
-      "description": "React theme, motion, VFX, and opt-in SFX context provider with SSR-safe hydration and component stylesheet.",
+      "description": "React theme, density, high-contrast, RTL, motion, VFX, and opt-in SFX context provider with scoped nesting and shared enterprise hooks.",
       "categories": ["core", "provider"],
       "status": "stable",
       "dependencies": [],
@@ -84,6 +84,12 @@
           "path": "hooks/use-monarch.ts",
           "target": "hooks/use-monarch.ts",
           "type": "registry:hook"
+        },
+        {
+          "source": "packages/react/src/hooks/use-monarch-hooks.ts",
+          "path": "hooks/use-monarch-hooks.ts",
+          "target": "hooks/use-monarch-hooks.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -91,10 +97,10 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Monarch HUD button supporting 7 variants (including monarch corner-bracket style), 4 sizes, loading state, and optional VFX/SFX.",
+      "description": "Monarch HUD Button, IconButton, ButtonGroup, and CopyButton supporting 11 semantic variants, 6 sizes, icons, loading state, and optional VFX/SFX.",
       "categories": ["actions"],
       "status": "stable",
-      "dependencies": [],
+      "dependencies": ["lucide-react"],
       "registryDependencies": ["@monarch/monarch-provider"],
       "files": [
         {
@@ -145,7 +151,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Accessible modal Dialog built on native <dialog>.showModal() with focus trap, focus restoration, Escape handling, and scroll locking.",
+      "description": "Accessible modal Dialog and AlertDialog built on native <dialog>.showModal() with size variants, focus trap, focus restoration, Escape handling, and scroll locking.",
       "categories": ["overlays"],
       "status": "stable",
       "dependencies": ["lucide-react"],
@@ -156,6 +162,276 @@
           "path": "components/ui/dialog.tsx",
           "target": "components/ui/dialog.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input & Form Field",
+      "description": "Accessible Input, PasswordInput, SearchInput, Textarea, Label, and FormField with auto-wired ARIA descriptions, errors, addons, and clearable controls.",
+      "categories": ["forms"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/input.tsx",
+          "path": "components/ui/input.tsx",
+          "target": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox, Switch, Radio & Slider",
+      "description": "Accessible Checkbox (with indeterminate state), Switch, RadioGroup, and Slider form controls with native FormData integration.",
+      "categories": ["forms"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/checkbox.tsx",
+          "path": "components/ui/checkbox.tsx",
+          "target": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Horizontal and vertical accessible Tabs with roving Arrow/Home/End keyboard navigation and underline/pill variants.",
+      "categories": ["navigation"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/tabs.tsx",
+          "path": "components/ui/tabs.tsx",
+          "target": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Composable single- and multi-expand Accordion disclosure primitive with ARIA region bindings and keyboard support.",
+      "categories": ["layout", "data-display"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/accordion.tsx",
+          "path": "components/ui/accordion.tsx",
+          "target": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "type": "registry:ui",
+      "title": "Alert, Badge, Progress & States",
+      "description": "Semantic Alert, Badge, Progress, Spinner, Skeleton, and EmptyState status primitives with ARIA live regions.",
+      "categories": ["feedback"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/feedback.tsx",
+          "path": "components/ui/feedback.tsx",
+          "target": "components/ui/feedback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Queueable ToastProvider, Toaster, and useToast notification system with polite/assertive live announcements and opt-in SFX cues.",
+      "categories": ["feedback"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/toast.tsx",
+          "path": "components/ui/toast.tsx",
+          "target": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "system-panel",
+      "type": "registry:ui",
+      "title": "System Panel & Layout",
+      "description": "Monarch signature SystemPanel HUD container alongside composable Box, Container, Stack, Flex, Grid, Separator, Surface, and ScrollArea primitives.",
+      "categories": ["layout", "monarch-signature"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/layout.tsx",
+          "path": "components/ui/layout.tsx",
+          "target": "components/ui/layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Semantic Text, Heading, Code, Kbd, and Blockquote typography primitives with truncation, line-clamping, and tabular numerals.",
+      "categories": ["typography"],
+      "status": "stable",
+      "dependencies": [],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/typography.tsx",
+          "path": "components/ui/typography.tsx",
+          "target": "components/ui/typography.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card, StatCard & Avatar",
+      "description": "Composable Card, KPI StatCard with trend indicators, and Avatar/AvatarGroup with presence badges and initials fallback.",
+      "categories": ["data-display"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/card.tsx",
+          "path": "components/ui/card.tsx",
+          "target": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation",
+      "type": "registry:ui",
+      "title": "Breadcrumb, Pagination & Stepper",
+      "description": "Accessible Breadcrumb, Pagination, and horizontal/vertical Stepper navigation primitives.",
+      "categories": ["navigation"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/navigation.tsx",
+          "path": "components/ui/navigation.tsx",
+          "target": "components/ui/navigation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command, Drawer & Tooltip",
+      "description": "Keyboard-driven searchable Command palette, multi-side Top-Layer Drawer/Sheet, and accessible Tooltip overlay primitives.",
+      "categories": ["overlays", "navigation"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/overlays.tsx",
+          "path": "components/ui/overlays.tsx",
+          "target": "components/ui/overlays.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Table & Enterprise DataTable",
+      "description": "Semantic Table primitives and typed DataTable with sorting, search, pagination, virtualization, server-side mode, row selection, bulk actions, column visibility, density, expandable rows, and safe CSV export.",
+      "categories": ["data-display"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/data-table.tsx",
+          "path": "components/ui/data-table.tsx",
+          "target": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "charts",
+      "type": "registry:ui",
+      "title": "Charts & Data Visualization",
+      "description": "Token-integrated ChartContainer, LineChart, AreaChart, BarChart, DonutChart, Sparkline, and GaugeChart with WCAG accessible data table toggle and CSV export.",
+      "categories": ["data-display"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider", "@monarch/data-table"],
+      "files": [
+        {
+          "source": "packages/react/src/components/charts.tsx",
+          "path": "components/ui/charts.tsx",
+          "target": "components/ui/charts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "advanced-forms",
+      "type": "registry:ui",
+      "title": "Advanced Forms & Dropdown Menu",
+      "description": "Searchable/creatable Combobox, TagInput, locale-aware NumberInput/CurrencyInput, OtpInput, DatePicker, validated FileUpload dropzone, and DropdownMenu.",
+      "categories": ["forms", "overlays"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/advanced-forms.tsx",
+          "path": "components/ui/advanced-forms.tsx",
+          "target": "components/ui/advanced-forms.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "enterprise",
+      "type": "registry:block",
+      "title": "Enterprise Admin, DevOps & AI Suite",
+      "description": "KanbanBoard (DnD + keyboard move), Timeline, RBAC PermissionMatrix, TerminalViewer log stream, and streaming AI ChatInterface with ToolCallDisplay and TokenUsageIndicator.",
+      "categories": ["enterprise"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider"],
+      "files": [
+        {
+          "source": "packages/react/src/components/enterprise.tsx",
+          "path": "components/ui/enterprise.tsx",
+          "target": "components/ui/enterprise.tsx",
+          "type": "registry:block"
         }
       ]
     }

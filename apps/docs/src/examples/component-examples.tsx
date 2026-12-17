@@ -697,7 +697,7 @@ export function App() {
           '--mc-primary',
           '--mc-primary-foreground',
           '--mc-radius',
-          '--mc-glow-color',
+          '--mc-glow',
           '--mc-ring',
         ],
         code: `.custom-zone {
@@ -905,14 +905,14 @@ export function InfoPopover() {
           component: 'PopoverContent',
           prop: 'align',
           type: "'start' | 'center' | 'end'",
-          defaultValue: "'center'",
+          defaultValue: "'start'",
           description: 'Cross-axis alignment against the trigger box.',
         },
         {
           component: 'PopoverContent',
           prop: 'sideOffset',
           type: 'number',
-          defaultValue: '8',
+          defaultValue: '6',
           description: 'Pixel gap between trigger and floating surface.',
         },
       ],
@@ -1055,9 +1055,10 @@ export function ConfirmModal() {
         summary: 'Style backdrop opacity, surface tokens, and width via CSS custom properties.',
         tokens: [
           '--mc-surface-elevated',
+          '--mc-overlay',
           '--mc-border',
           '--mc-radius-lg',
-          '--mc-glow-color',
+          '--mc-glow',
           '--mc-shadow-lg',
         ],
         code: `<DialogContent className="max-w-xl">

@@ -6,35 +6,37 @@ import { InstallPanel } from '@/components/docs/InstallPanel';
 import type { TocHeading } from '@/components/docs/TableOfContents';
 import { CodeBlock } from '@/components/shared/CodeBlock';
 import { COMPONENT_DOCS, type ComponentDocSpec } from '@/examples/component-examples';
+import {
+  ENTERPRISE_COMPONENT_DOCS,
+  type EnterpriseComponentDocSpec,
+} from '@/examples/enterprise-component-examples';
+import { PHASE4_5_COMPONENT_DOCS } from '@/examples/phase4-5-examples';
 import { DocsLayout } from '@/layouts/DocsLayout';
 import { COMPONENT_CATALOG } from '@/lib/navigation';
 
-const STABLE_ORDER: readonly ComponentDocSpec['slug'][] = ['button', 'select', 'popover', 'dialog'];
+type AnyComponentSpec = ComponentDocSpec | EnterpriseComponentDocSpec;
 
-function resolveSpec(slug: string | undefined): ComponentDocSpec | null {
+const ALL_STABLE_SLUGS: readonly string[] = COMPONENT_CATALOG.filter(
+  (entry) => entry.status === 'stable',
+).map((entry) => entry.slug);
+
+function resolveSpec(slug: string | undefined): AnyComponentSpec | null {
+  if (!slug) return null;
   if (slug === 'button' || slug === 'select' || slug === 'popover' || slug === 'dialog') {
     return COMPONENT_DOCS[slug];
   }
-  return null;
+  return ENTERPRISE_COMPONENT_DOCS[slug] ?? PHASE4_5_COMPONENT_DOCS[slug] ?? null;
 }
 
-const DETAIL_HEADINGS: readonly TocHeading[] = [
-  { id: 'preview', title: 'Interactive Preview' },
-  { id: 'installation', title: 'Installation' },
-  { id: 'usage', title: 'Usage' },
-  { id: 'examples', title: 'Examples' },
-  { id: 'api-reference', title: 'API Reference' },
-  { id: 'accessibility', title: 'Accessibility' },
-  { id: 'customization', title: 'Customization' },
-  { id: 'related', title: 'Related Components' },
-];
+function isLegacySpec(spec: AnyComponentSpec): spec is ComponentDocSpec {
+  return 'examples' in spec;
+}
 
 export function ComponentDetailPage() {
   const { slug } = useParams();
   const spec = resolveSpec(slug);
 
   if (!spec) {
-    const planned = COMPONENT_CATALOG.find((item) => item.slug === slug);
     return (
       <DocsLayout>
         <div className="mx-auto flex max-w-3xl flex-col gap-4 py-8">
@@ -46,15 +48,13 @@ export function ComponentDetailPage() {
               Components
             </Link>
             <ChevronRight size={13} aria-hidden="true" />
-            <span>{planned ? planned.name : (slug ?? 'Unknown')}</span>
+            <span>{slug ?? 'Unknown'}</span>
           </nav>
           <h1 className="font-[var(--mc-font-display)] text-3xl font-bold text-[var(--mc-foreground)]">
-            {planned ? `${planned.name} (Planned)` : 'Component Not Found'}
+            Component Not Found
           </h1>
           <p className="text-sm text-[var(--mc-muted-foreground)]">
-            {planned
-              ? `${planned.description} This primitive is on the post-foundation roadmap.`
-              : 'The requested component slug does not exist in the Monarch Theme registry.'}
+            The requested component slug does not exist in the Monarch Theme registry.
           </p>
           <div className="flex gap-3 pt-2">
             <Link
@@ -70,19 +70,43 @@ export function ComponentDetailPage() {
     );
   }
 
-  const currentIdx = STABLE_ORDER.indexOf(spec.slug);
-  const prevSlug = currentIdx > 0 ? STABLE_ORDER[currentIdx - 1] : undefined;
+  const hasExamples = isLegacySpec(spec);
+  const headings: readonly TocHeading[] = [
+    { id: 'preview', title: 'Interactive Preview' },
+    { id: 'installation', title: 'Installation' },
+    { id: 'usage', title: 'Usage' },
+    ...(hasExamples ? [{ id: 'examples', title: 'Examples' }] : []),
+    { id: 'api-reference', title: 'API Reference' },
+    { id: 'accessibility', title: 'Accessibility' },
+    { id: 'customization', title: 'Customization' },
+    { id: 'related', title: 'Related Components' },
+  ];
+
+  const currentIdx = ALL_STABLE_SLUGS.indexOf(spec.slug);
+  const prevSlug = currentIdx > 0 ? ALL_STABLE_SLUGS[currentIdx - 1] : undefined;
   const nextSlug =
-    currentIdx >= 0 && currentIdx < STABLE_ORDER.length - 1
-      ? STABLE_ORDER[currentIdx + 1]
+    currentIdx >= 0 && currentIdx < ALL_STABLE_SLUGS.length - 1
+      ? ALL_STABLE_SLUGS[currentIdx + 1]
       : undefined;
-  const prevSpec = prevSlug ? COMPONENT_DOCS[prevSlug] : null;
-  const nextSpec = nextSlug ? COMPONENT_DOCS[nextSlug] : null;
+  const prevSpec = resolveSpec(prevSlug);
+  const nextSpec = resolveSpec(nextSlug);
+
+  const customCode = spec.customization.code;
+  const customLooksLikeTsx = customCode.trimStart().startsWith('<');
+  const customLanguage = hasExamples
+    ? customLooksLikeTsx
+      ? 'tsx'
+      : 'css'
+    : spec.customization.language;
+  const customFilename = hasExamples
+    ? customLooksLikeTsx
+      ? `${spec.slug}-custom.tsx`
+      : 'custom-tokens.css'
+    : spec.customization.filename;
 
   return (
-    <DocsLayout headings={DETAIL_HEADINGS}>
+    <DocsLayout headings={headings}>
       <article className="mx-auto flex max-w-4xl flex-col gap-10 pb-12">
-        {/* 1-4. Breadcrumb, Title, Description, Status/Version */}
         <header className="flex flex-col gap-3 border-b border-[var(--mc-border)] pb-6">
           <nav
             aria-label="Breadcrumb"
@@ -123,7 +147,6 @@ export function ComponentDetailPage() {
           </p>
         </header>
 
-        {/* 5. Interactive Preview */}
         <section id="preview" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Interactive Preview
@@ -131,7 +154,6 @@ export function ComponentDetailPage() {
           {spec.renderInteractiveHero()}
         </section>
 
-        {/* 6. Installation Panel */}
         <section id="installation" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Installation
@@ -139,37 +161,36 @@ export function ComponentDetailPage() {
           <InstallPanel componentName={spec.slug} />
         </section>
 
-        {/* 7. Usage */}
         <section id="usage" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Usage
           </h2>
-          <CodeBlock code={spec.usageCode} language="tsx" filename={`${spec.name}Usage.tsx`} />
+          <CodeBlock code={spec.usageCode} language="tsx" filename={`${spec.slug}-usage.tsx`} />
         </section>
 
-        {/* 8. Examples */}
-        <section id="examples" className="scroll-mt-20 flex flex-col gap-6">
-          <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
-            Examples
-          </h2>
-          {spec.examples.map((example) => (
-            <div key={example.id} className="flex flex-col gap-2.5">
-              <h3 className="text-base font-semibold text-[var(--mc-foreground)]">
-                {example.title}
-              </h3>
-              <p className="text-sm text-[var(--mc-muted-foreground)]">{example.description}</p>
-              <ComponentPreview
-                title={example.title}
-                filename={`${example.id}.tsx`}
-                code={example.code}
-              >
-                {example.render()}
-              </ComponentPreview>
-            </div>
-          ))}
-        </section>
+        {hasExamples ? (
+          <section id="examples" className="scroll-mt-20 flex flex-col gap-6">
+            <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
+              Examples
+            </h2>
+            {spec.examples.map((example) => (
+              <div key={example.id} className="flex flex-col gap-2.5">
+                <h3 className="text-base font-semibold text-[var(--mc-foreground)]">
+                  {example.title}
+                </h3>
+                <p className="text-sm text-[var(--mc-muted-foreground)]">{example.description}</p>
+                <ComponentPreview
+                  title={example.title}
+                  filename={`${example.id}.tsx`}
+                  code={example.code}
+                >
+                  {example.render()}
+                </ComponentPreview>
+              </div>
+            ))}
+          </section>
+        ) : null}
 
-        {/* 9. API Reference Table */}
         <section id="api-reference" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             API Reference
@@ -206,7 +227,6 @@ export function ComponentDetailPage() {
           </div>
         </section>
 
-        {/* 10. Accessibility */}
         <section id="accessibility" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Accessibility
@@ -221,7 +241,6 @@ export function ComponentDetailPage() {
           </ul>
         </section>
 
-        {/* 11. Customization */}
         <section id="customization" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Customization
@@ -237,10 +256,9 @@ export function ComponentDetailPage() {
               </code>
             ))}
           </div>
-          <CodeBlock code={spec.customization.code} language="css" filename="custom-tokens.css" />
+          <CodeBlock code={customCode} language={customLanguage} filename={customFilename} />
         </section>
 
-        {/* 12. Related Components */}
         <section id="related" className="scroll-mt-20 flex flex-col gap-3">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Related Components
@@ -258,7 +276,6 @@ export function ComponentDetailPage() {
           </div>
         </section>
 
-        {/* 13. Previous / Next Navigation */}
         <nav
           aria-label="Component pagination"
           className="grid gap-3 border-t border-[var(--mc-border)] pt-6 sm:grid-cols-2"

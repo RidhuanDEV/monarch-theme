@@ -23,6 +23,8 @@ import {
 import { useMonarchOptional } from '../hooks/use-monarch.js';
 import { cn } from '../lib/cn.js';
 
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
 interface DialogContextValue {
   readonly open: boolean;
   readonly setOpen: (next: boolean) => void;
@@ -140,7 +142,10 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
 );
 
 export interface DialogContentProps extends DialogHTMLAttributes<HTMLDialogElement> {
+  readonly size?: DialogSize;
+  readonly role?: 'dialog' | 'alertdialog';
   readonly closeOnBackdrop?: boolean;
+  readonly closeOnEscape?: boolean;
   readonly showCloseButton?: boolean;
   readonly closeLabel?: string;
 }
@@ -154,8 +159,11 @@ export const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>(
     const previousFocusRef = useRef<HTMLElement | null>(null);
 
     const {
-      closeOnBackdrop = true,
-      showCloseButton = true,
+      size = 'md',
+      role = 'dialog',
+      closeOnBackdrop = role !== 'alertdialog',
+      closeOnEscape = true,
+      showCloseButton = role !== 'alertdialog',
       closeLabel = 'Close dialog',
       className,
       children,
@@ -229,7 +237,9 @@ export const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>(
 
       if (event.key === 'Escape') {
         event.preventDefault();
-        setOpen(false);
+        if (closeOnEscape) {
+          setOpen(false);
+        }
         return;
       }
 
@@ -264,18 +274,22 @@ export const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>(
       <dialog
         {...rest}
         ref={setRefs}
+        role={role}
         tabIndex={-1}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         data-slot="dialog-content"
+        data-size={size}
         data-state={open ? 'open' : 'closed'}
         className={cn(className)}
         onCancel={(event) => {
           onCancel?.(event);
           if (!event.defaultPrevented) {
             event.preventDefault();
-            setOpen(false);
+            if (closeOnEscape) {
+              setOpen(false);
+            }
           }
         }}
         onClick={handleBackdropClick}

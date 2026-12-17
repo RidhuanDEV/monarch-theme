@@ -30,6 +30,7 @@
     "test": "pnpm -r test",
     "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm verify:distribution",
     "changeset": "changeset",
+    "release": "changeset publish",
     "wc:build": "node tools/build.mjs",
     "wc:check": "node tools/build.mjs --check",
     "wc:test": "node tools/test.mjs"

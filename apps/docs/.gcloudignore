@@ -1,0 +1,12 @@
+/node_modules/
+/src/
+/tests/
+/public/
+/*.ts
+/tsconfig.json
+/vitest.config.ts
+/vite.config.ts
+/index.html
+.git/
+.env*
+.cache/

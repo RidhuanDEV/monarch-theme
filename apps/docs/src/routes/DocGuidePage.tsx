@@ -138,7 +138,7 @@ import { applyTheme, createMonarchFX, createSpring } from '@monarch/core';
 
 applyTheme('dark');
 const fx = createMonarchFX({ enabled: true });
-const spring = createSpring({ from: 0, to: 1, stiffness: 260, damping: 24 });
+const spring = createSpring({ initialValue: 0, target: 1, stiffness: 260, damping: 24 });
 fx.play('brackets', { x: 240, y: 180, width: 180, height: 52 });
 spring.step(1 / 60);`,
         },
@@ -213,7 +213,7 @@ npx monarch-ui@latest doctor`,
         heading: 'Token Layers',
         body: [
           'Semantic tokens (--mc-background, --mc-surface, --mc-foreground, --mc-primary, --mc-border, --mc-ring, --mc-destructive) drive every component so themes remain consistent across dark and light modes.',
-          'Signature tokens (--mc-glow-color, --mc-glow-intensity, --mc-vfx-primary, --mc-vfx-secondary, --mc-bracket-color) govern HUD accents and Canvas VFX colors without polluting base UI contrast.',
+          'Signature tokens (--mc-glow, --mc-glow-intensity, --mc-bracket-color, --mc-scan-color, --mc-spark-color) govern HUD accents and Canvas VFX colors without polluting base UI contrast.',
           'An optional Tailwind v4 bridge (@monarch/core/tailwind.css) maps --mc-* variables into @theme utilities when desired.',
         ],
         code: {
@@ -304,7 +304,7 @@ fx.destroy();`,
         id: 'cues',
         heading: 'Opt-In Sound Cues',
         body: [
-          'Available cues: click, hover, confirm, open, close, notify, error, levelUp.',
+          'Available cues: click, hover, open, close, success, error, confirm, notification.',
           'Audio is OFF by default in both @monarch/core and MonarchProvider. Enabling SFX requires user opt-in and degrades silently when AudioContext is unavailable or suspended.',
         ],
         code: {
@@ -314,8 +314,8 @@ fx.destroy();`,
 
 const audio = createMonarchAudio({ enabled: false, volume: 0.25 });
 // Inside a user gesture handler:
-audio.setEnabled(true);
-audio.play('confirm');`,
+audio.setSfxEnabled(true);
+audio.playSfx('confirm');`,
         },
       },
     ],

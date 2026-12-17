@@ -23,6 +23,7 @@ export interface ComponentCatalogEntry {
     | 'Data Display'
     | 'Feedback'
     | 'Layout'
+    | 'Typography'
     | 'Monarch Signature';
   readonly status: ComponentStatus;
   readonly description: string;
@@ -50,7 +51,11 @@ export const SIDEBAR_NAV: readonly NavSection[] = [
     title: 'Design System',
     items: [
       { title: 'Theming & Tokens', href: '/docs/theming', keywords: ['dark', 'light', 'css'] },
-      { title: 'Theme Playground', href: '/themes', keywords: ['customize', 'colors', 'export'] },
+      {
+        title: 'Theme Builder',
+        href: '/themes',
+        keywords: ['customize', 'colors', 'wcag', 'json'],
+      },
       { title: 'Motion & Accessibility', href: '/docs/accessibility', keywords: ['wcag', 'a11y'] },
     ],
   },
@@ -70,12 +75,35 @@ export const SIDEBAR_NAV: readonly NavSection[] = [
     title: 'Components',
     items: [
       { title: 'Components Index', href: '/components', keywords: ['gallery', 'catalog'] },
-      { title: 'Button', href: '/components/button', badge: 'stable', keywords: ['action', 'vfx'] },
+      {
+        title: 'Button',
+        href: '/components/button',
+        badge: 'stable',
+        keywords: ['action', 'vfx', 'copy'],
+      },
+      {
+        title: 'Input & FormField',
+        href: '/components/input',
+        badge: 'stable',
+        keywords: ['form', 'password', 'search', 'textarea'],
+      },
+      {
+        title: 'Checkbox & Switch',
+        href: '/components/checkbox',
+        badge: 'stable',
+        keywords: ['radio', 'slider', 'toggle'],
+      },
       {
         title: 'Select',
         href: '/components/select',
         badge: 'stable',
         keywords: ['dropdown', 'form'],
+      },
+      {
+        title: 'Dialog',
+        href: '/components/dialog',
+        badge: 'stable',
+        keywords: ['modal', 'alertdialog', 'focus-trap'],
       },
       {
         title: 'Popover',
@@ -84,10 +112,82 @@ export const SIDEBAR_NAV: readonly NavSection[] = [
         keywords: ['overlay', 'top-layer'],
       },
       {
-        title: 'Dialog',
-        href: '/components/dialog',
+        title: 'Command & Drawer',
+        href: '/components/command',
         badge: 'stable',
-        keywords: ['modal', 'focus-trap'],
+        keywords: ['palette', 'sheet', 'tooltip'],
+      },
+      {
+        title: 'Tabs',
+        href: '/components/tabs',
+        badge: 'stable',
+        keywords: ['navigation', 'panels'],
+      },
+      {
+        title: 'Accordion',
+        href: '/components/accordion',
+        badge: 'stable',
+        keywords: ['collapsible', 'disclosure'],
+      },
+      {
+        title: 'Navigation',
+        href: '/components/navigation',
+        badge: 'stable',
+        keywords: ['breadcrumb', 'pagination', 'stepper'],
+      },
+      {
+        title: 'Feedback & Status',
+        href: '/components/feedback',
+        badge: 'stable',
+        keywords: ['alert', 'badge', 'progress', 'skeleton', 'spinner'],
+      },
+      {
+        title: 'Toast',
+        href: '/components/toast',
+        badge: 'stable',
+        keywords: ['notification', 'snackbar'],
+      },
+      {
+        title: 'Card & Avatar',
+        href: '/components/card',
+        badge: 'stable',
+        keywords: ['kpi', 'stat', 'avatar'],
+      },
+      {
+        title: 'DataTable',
+        href: '/components/data-table',
+        badge: 'stable',
+        keywords: ['table', 'grid', 'csv', 'sort', 'virtual'],
+      },
+      {
+        title: 'Charts & Data Viz',
+        href: '/components/charts',
+        badge: 'stable',
+        keywords: ['line', 'bar', 'area', 'donut', 'sparkline', 'gauge'],
+      },
+      {
+        title: 'Advanced Forms',
+        href: '/components/advanced-forms',
+        badge: 'stable',
+        keywords: ['combobox', 'otp', 'datepicker', 'upload', 'dropdown'],
+      },
+      {
+        title: 'Enterprise Suite',
+        href: '/components/enterprise',
+        badge: 'stable',
+        keywords: ['kanban', 'rbac', 'terminal', 'chat', 'ai', 'timeline'],
+      },
+      {
+        title: 'System Panel & Layout',
+        href: '/components/system-panel',
+        badge: 'stable',
+        keywords: ['hud', 'stack', 'grid', 'surface'],
+      },
+      {
+        title: 'Typography',
+        href: '/components/typography',
+        badge: 'stable',
+        keywords: ['text', 'heading', 'code', 'kbd'],
       },
     ],
   },
@@ -119,7 +219,25 @@ export const COMPONENT_CATALOG: readonly ComponentCatalogEntry[] = [
     status: 'stable',
     registryName: 'button',
     description:
-      '7 variants including corner-bracket Monarch style, 4 sizes, accessible loading spinner, and optional interaction VFX/SFX.',
+      '11 semantic variants including Monarch corner-bracket style, 6 sizes, icons, loading state, plus IconButton, ButtonGroup, and CopyButton.',
+  },
+  {
+    slug: 'input',
+    name: 'Input & FormField',
+    category: 'Forms',
+    status: 'stable',
+    registryName: 'input',
+    description:
+      'Accessible Input, PasswordInput, SearchInput, Textarea, Label, and FormField with auto-wired ARIA descriptions, errors, addons, and clearable controls.',
+  },
+  {
+    slug: 'checkbox',
+    name: 'Checkbox, Switch, Radio & Slider',
+    category: 'Forms',
+    status: 'stable',
+    registryName: 'checkbox',
+    description:
+      'Checkbox with indeterminate state, Switch, RadioGroup, and Slider form controls with native FormData integration.',
   },
   {
     slug: 'select',
@@ -131,6 +249,15 @@ export const COMPONENT_CATALOG: readonly ComponentCatalogEntry[] = [
       'Compound dropdown rendered in the Top Layer with full keyboard navigation, disabled items, invalid state, and native HTML FormData support.',
   },
   {
+    slug: 'dialog',
+    name: 'Dialog',
+    category: 'Overlays',
+    status: 'stable',
+    registryName: 'dialog',
+    description:
+      'Accessible modal Dialog and AlertDialog built on native <dialog>.showModal() with size variants, focus trapping, Escape handling, and scroll lock.',
+  },
+  {
     slug: 'popover',
     name: 'Popover',
     category: 'Overlays',
@@ -140,63 +267,121 @@ export const COMPONENT_CATALOG: readonly ComponentCatalogEntry[] = [
       'Top-Layer Popover API floating surface with viewport collision positioning, Escape dismissal, and trigger focus restoration.',
   },
   {
-    slug: 'dialog',
-    name: 'Dialog',
+    slug: 'command',
+    name: 'Command, Drawer & Tooltip',
     category: 'Overlays',
     status: 'stable',
-    registryName: 'dialog',
+    registryName: 'command',
     description:
-      'Accessible modal dialog built on native <dialog>.showModal() with Tab focus trapping, focus restoration, Escape handling, and scroll lock.',
-  },
-  {
-    slug: 'input',
-    name: 'Input',
-    category: 'Forms',
-    status: 'planned',
-    description:
-      'Single-line HUD text field with semantic error/focus states and form integration.',
-  },
-  {
-    slug: 'checkbox',
-    name: 'Checkbox',
-    category: 'Forms',
-    status: 'planned',
-    description: 'Accessible checkbox with stroke-drawn check indicator and form association.',
+      'Searchable keyboard-driven Command palette, 4-edge Top-Layer Drawer/Sheet, and accessible hover/focus Tooltip.',
   },
   {
     slug: 'tabs',
     name: 'Tabs',
     category: 'Navigation',
-    status: 'planned',
-    description: 'Spring-gliding HUD tab strip with roving keyboard tabindex.',
+    status: 'stable',
+    registryName: 'tabs',
+    description:
+      'Horizontal and vertical accessible tab panels with roving Arrow/Home/End keyboard navigation and underline variants.',
   },
   {
-    slug: 'command',
-    name: 'Command',
+    slug: 'navigation',
+    name: 'Breadcrumb, Pagination & Stepper',
     category: 'Navigation',
-    status: 'planned',
-    description: 'Filterable Cmd+K command palette with instant keyboard navigation.',
+    status: 'stable',
+    registryName: 'navigation',
+    description:
+      'Semantic Breadcrumb trails, offset Pagination controls, and interactive horizontal/vertical workflow Stepper.',
+  },
+  {
+    slug: 'feedback',
+    name: 'Alert, Badge, Progress & States',
+    category: 'Feedback',
+    status: 'stable',
+    registryName: 'feedback',
+    description:
+      'Semantic Alert banners, status Badges with dots, determinate/indeterminate Progress, Spinner, Skeleton, and EmptyState.',
   },
   {
     slug: 'toast',
     name: 'Toast',
     category: 'Feedback',
-    status: 'planned',
-    description: 'HUD status notification with countdown bar and polite ARIA live region.',
+    status: 'stable',
+    registryName: 'toast',
+    description:
+      'Queueable ToastProvider, Toaster, and useToast notification system with polite/assertive ARIA live regions.',
   },
   {
     slug: 'accordion',
     name: 'Accordion',
     category: 'Layout',
-    status: 'planned',
-    description: 'Tactile collapsible disclosure sections using CSS Grid height interpolation.',
+    status: 'stable',
+    registryName: 'accordion',
+    description:
+      'Single- and multi-expand collapsible disclosure sections with ARIA region bindings.',
   },
   {
     slug: 'system-panel',
-    name: 'System Panel',
+    name: 'System Panel & Layout',
     category: 'Monarch Signature',
-    status: 'planned',
-    description: 'Broken-edge HUD notification container with corner brackets and scan pulse.',
+    status: 'stable',
+    registryName: 'system-panel',
+    description:
+      'Monarch HUD SystemPanel with corner brackets and hatch texture alongside Box, Container, Stack, Flex, Grid, Separator, Surface, and ScrollArea.',
+  },
+  {
+    slug: 'typography',
+    name: 'Typography',
+    category: 'Typography',
+    status: 'stable',
+    registryName: 'typography',
+    description:
+      'Semantic Text, Heading, inline/block Code, Kbd shortcut badges, and Blockquote with truncation and tabular numerals.',
+  },
+  {
+    slug: 'card',
+    name: 'Card, StatCard & Avatar',
+    category: 'Data Display',
+    status: 'stable',
+    registryName: 'card',
+    description:
+      'Composable Card containers, KPI StatCard with trend deltas, and Avatar/AvatarGroup with presence indicators.',
+  },
+  {
+    slug: 'data-table',
+    name: 'Table & Enterprise DataTable',
+    category: 'Data Display',
+    status: 'stable',
+    registryName: 'data-table',
+    description:
+      'Typed generic DataTable with sorting, search, pagination, windowed virtualization, server-side mode, row selection, bulk actions, column visibility, density toggle, expandable rows, and safe CSV export.',
+  },
+  {
+    slug: 'charts',
+    name: 'Charts & Data Visualization',
+    category: 'Data Display',
+    status: 'stable',
+    registryName: 'charts',
+    description:
+      'Token-integrated LineChart, AreaChart, BarChart, DonutChart, Sparkline, and GaugeChart with WCAG accessible data table toggle and CSV export.',
+  },
+  {
+    slug: 'advanced-forms',
+    name: 'Advanced Forms & Menus',
+    category: 'Forms',
+    status: 'stable',
+    registryName: 'advanced-forms',
+    description:
+      'Searchable/creatable Combobox, TagInput, locale-aware NumberInput (Intl currency), OtpInput, DatePicker, validated FileUpload dropzone, and DropdownMenu.',
+  },
+  {
+    slug: 'enterprise',
+    name: 'Enterprise Admin, DevOps & AI Suite',
+    category: 'Monarch Signature',
+    status: 'stable',
+    registryName: 'enterprise',
+    description:
+      'KanbanBoard (DnD + keyboard move), Timeline, RBAC PermissionMatrix, TerminalViewer log stream, and streaming AI ChatInterface with tool calls and token usage.',
   },
 ] as const;
 
@@ -227,10 +412,10 @@ export const SEARCH_INDEX: readonly SearchEntry[] = [
     keywords: 'cli init install setup monarch-ui',
   },
   {
-    title: 'npx shadcn@latest add @monarch/button',
+    title: 'npx shadcn@latest add @monarch/data-table',
     section: 'CLI Command',
-    href: '/components/button',
-    description: 'Install Monarch Button source directly via official shadcn CLI namespace.',
-    keywords: 'shadcn cli add button registry install',
+    href: '/components/data-table',
+    description: 'Install Monarch Enterprise DataTable source directly via official shadcn CLI.',
+    keywords: 'shadcn cli add data-table table registry install',
   },
 ];

@@ -95,12 +95,16 @@ export function transformSourceForRegistry(source: string, sourceRelativePath: s
 
   // Replace React package internal relative imports with canonical source-copy aliases.
   if (sourceRelativePath.startsWith('packages/react/src/')) {
-    out = out.replace(/from\s+['"]\.\.\/hooks\/use-monarch\.js['"]/g, "from '@/hooks/use-monarch'");
+    out = out.replace(/from\s+['"]\.\.\/hooks\/([a-z0-9-]+)\.js['"]/g, "from '@/hooks/$1'");
     out = out.replace(
       /from\s+['"]\.\.\/providers\/monarch-provider\.js['"]/g,
       "from '@/components/monarch/monarch-provider'",
     );
     out = out.replace(/from\s+['"]\.\.\/lib\/cn\.js['"]/g, "from '@/lib/monarch/cn'");
+    out = out.replace(
+      /from\s+['"]\.\.\/components\/([a-z0-9-]+)\.js['"]/g,
+      "from '@/components/ui/$1'",
+    );
   }
 
   // Strip NodeNext `.js` extensions on local relative TypeScript imports for bundler ergonomics.

@@ -3,6 +3,7 @@ import { useState, type ReactNode, type SyntheticEvent } from 'react';
 
 import {
   Button,
+  Checkbox,
   Dialog,
   DialogClose,
   DialogContent,
@@ -108,95 +109,79 @@ export function ActionButton() {
       code={code}
       controls={
         <div className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="font-semibold text-[var(--mc-muted-foreground)]">Variant</span>
-            <select
+            <Select
               value={variant}
-              onChange={(e) => {
-                const next = BUTTON_VARIANTS.find((v) => v === e.target.value);
+              onValueChange={(val) => {
+                const next = BUTTON_VARIANTS.find((v) => v === val);
                 if (next) setVariant(next);
               }}
-              className="mc-focus-ring rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2.5 py-1.5 text-[var(--mc-foreground)]"
             >
-              {BUTTON_VARIANTS.map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </label>
+              <SelectTrigger aria-label="Button variant">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {BUTTON_VARIANTS.map((v) => (
+                  <SelectItem key={v} value={v}>
+                    {v}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="font-semibold text-[var(--mc-muted-foreground)]">Size</span>
-            <select
+            <Select
               value={size}
-              onChange={(e) => {
-                const next = BUTTON_SIZES.find((s) => s === e.target.value);
+              onValueChange={(val) => {
+                const next = BUTTON_SIZES.find((s) => s === val);
                 if (next) setSize(next);
               }}
-              className="mc-focus-ring rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2.5 py-1.5 text-[var(--mc-foreground)]"
             >
-              {BUTTON_SIZES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
+              <SelectTrigger aria-label="Button size">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {BUTTON_SIZES.map((s) => (
+                  <SelectItem key={s} value={s}>
+                    {s}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="font-semibold text-[var(--mc-muted-foreground)]">VFX Mode</span>
-            <select
+            <Select
               value={String(vfx)}
-              onChange={(e) => {
-                const val = e.target.value;
+              onValueChange={(val) => {
                 if (val === 'brackets' || val === 'ring' || val === 'sparks' || val === 'scan') {
                   setVfx(val);
                 } else {
                   setVfx(false);
                 }
               }}
-              className="mc-focus-ring rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2.5 py-1.5 text-[var(--mc-foreground)]"
             >
-              <option value="brackets">brackets</option>
-              <option value="ring">ring</option>
-              <option value="sparks">sparks</option>
-              <option value="scan">scan</option>
-              <option value="false">false (off)</option>
-            </select>
-          </label>
+              <SelectTrigger aria-label="Button VFX mode">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="brackets">brackets</SelectItem>
+                <SelectItem value="ring">ring</SelectItem>
+                <SelectItem value="sparks">sparks</SelectItem>
+                <SelectItem value="scan">scan</SelectItem>
+                <SelectItem value="false">false (off)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
 
           <div className="flex flex-wrap items-end gap-3 pb-1">
-            <label className="inline-flex items-center gap-1.5">
-              <input
-                type="checkbox"
-                checked={loading}
-                onChange={(e) => {
-                  setLoading(e.target.checked);
-                }}
-              />
-              <span>Loading</span>
-            </label>
-            <label className="inline-flex items-center gap-1.5">
-              <input
-                type="checkbox"
-                checked={disabled}
-                onChange={(e) => {
-                  setDisabled(e.target.checked);
-                }}
-              />
-              <span>Disabled</span>
-            </label>
-            <label className="inline-flex items-center gap-1.5">
-              <input
-                type="checkbox"
-                checked={sfx}
-                onChange={(e) => {
-                  setSfx(e.target.checked);
-                }}
-              />
-              <span>SFX</span>
-            </label>
+            <Checkbox label="Loading" checked={loading} onCheckedChange={setLoading} />
+            <Checkbox label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
+            <Checkbox label="SFX" checked={sfx} onCheckedChange={setSfx} />
           </div>
         </div>
       }
@@ -406,40 +391,52 @@ export function QuickConfigPopover() {
       code={code}
       controls={
         <div className="flex flex-wrap items-center gap-4 text-xs">
-          <label className="inline-flex items-center gap-2">
+          <div className="inline-flex items-center gap-2">
             <span className="font-semibold text-[var(--mc-muted-foreground)]">Side</span>
-            <select
-              value={side}
-              onChange={(e) => {
-                const next = POPOVER_SIDES.find((s) => s === e.target.value);
-                if (next) setSide(next);
-              }}
-              className="mc-focus-ring rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1 text-[var(--mc-foreground)]"
-            >
-              {POPOVER_SIDES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="inline-flex items-center gap-2">
+            <div className="w-28">
+              <Select
+                value={side}
+                onValueChange={(val) => {
+                  const next = POPOVER_SIDES.find((s) => s === val);
+                  if (next) setSide(next);
+                }}
+              >
+                <SelectTrigger aria-label="Popover side">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {POPOVER_SIDES.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {s}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="inline-flex items-center gap-2">
             <span className="font-semibold text-[var(--mc-muted-foreground)]">Align</span>
-            <select
-              value={align}
-              onChange={(e) => {
-                const next = POPOVER_ALIGNS.find((a) => a === e.target.value);
-                if (next) setAlign(next);
-              }}
-              className="mc-focus-ring rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1 text-[var(--mc-foreground)]"
-            >
-              {POPOVER_ALIGNS.map((a) => (
-                <option key={a} value={a}>
-                  {a}
-                </option>
-              ))}
-            </select>
-          </label>
+            <div className="w-28">
+              <Select
+                value={align}
+                onValueChange={(val) => {
+                  const next = POPOVER_ALIGNS.find((a) => a === val);
+                  if (next) setAlign(next);
+                }}
+              >
+                <SelectTrigger aria-label="Popover align">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {POPOVER_ALIGNS.map((a) => (
+                    <SelectItem key={a} value={a}>
+                      {a}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
         </div>
       }
     >

@@ -98,7 +98,7 @@ export function CommandPalette() {
             }}
             placeholder="Search docs, components, CLI commands..."
             aria-label="Search documentation"
-            className="w-full border-0 bg-transparent text-sm text-[var(--mc-foreground)] outline-none placeholder:text-[var(--mc-muted-foreground)]"
+            className="w-full appearance-none border-0 bg-transparent text-sm text-[var(--mc-foreground)] outline-none placeholder:text-[var(--mc-muted-foreground)] [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"

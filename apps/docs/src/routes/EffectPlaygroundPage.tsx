@@ -7,6 +7,7 @@ import {
   type MonarchFXEngine,
   type MotionPreference,
 } from '@monarch/core';
+import { Checkbox, Slider } from '@monarch/react';
 
 import { CodeBlock } from '@/components/shared/CodeBlock';
 import { DocsLayout } from '@/layouts/DocsLayout';
@@ -348,118 +349,106 @@ fx.play('${params.effect}', {
               </p>
             </div>
 
-            <label className="flex flex-col gap-1 text-xs">
-              <div className="flex justify-between">
-                <span className="text-[var(--mc-muted-foreground)]">Duration</span>
-                <span className="font-mono">{params.duration}ms</span>
-              </div>
-              <input
-                type="range"
-                min={150}
-                max={1600}
-                step={20}
-                value={params.duration}
-                onChange={(e) => {
-                  setParams((prev) => ({ ...prev, duration: Number(e.target.value) }));
-                }}
-              />
-            </label>
+            <Slider
+              label="Duration"
+              showValue
+              min={150}
+              max={1600}
+              step={20}
+              value={params.duration}
+              formatValue={(val) => `${String(val)}ms`}
+              onValueChange={(duration) => {
+                setParams((prev) => ({ ...prev, duration }));
+              }}
+            />
 
-            <label className="flex flex-col gap-1 text-xs">
-              <div className="flex justify-between">
-                <span className="text-[var(--mc-muted-foreground)]">Intensity</span>
-                <span className="font-mono">{params.intensity.toFixed(1)}x</span>
-              </div>
-              <input
-                type="range"
-                min={0.2}
-                max={2}
-                step={0.1}
-                value={params.intensity}
-                onChange={(e) => {
-                  setParams((prev) => ({ ...prev, intensity: Number(e.target.value) }));
-                }}
-              />
-            </label>
+            <Slider
+              label="Intensity"
+              showValue
+              min={0.2}
+              max={2}
+              step={0.1}
+              value={params.intensity}
+              formatValue={(val) => `${val.toFixed(1)}x`}
+              onValueChange={(intensity) => {
+                setParams((prev) => ({ ...prev, intensity }));
+              }}
+            />
 
             {params.effect === 'sparks' ||
             params.effect === 'shards' ||
             params.effect === 'ticks' ? (
-              <label className="flex flex-col gap-1 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-[var(--mc-muted-foreground)]">Particle / Tick Count</span>
-                  <span className="font-mono">{params.count}</span>
-                </div>
-                <input
-                  type="range"
-                  min={4}
-                  max={48}
-                  step={1}
-                  value={params.count}
-                  onChange={(e) => {
-                    setParams((prev) => ({ ...prev, count: Number(e.target.value) }));
-                  }}
-                />
-              </label>
+              <Slider
+                label="Particle / Tick Count"
+                showValue
+                min={4}
+                max={48}
+                step={1}
+                value={params.count}
+                onValueChange={(count) => {
+                  setParams((prev) => ({ ...prev, count }));
+                }}
+              />
             ) : null}
 
             {params.effect === 'spring' ? (
               <>
-                <label className="flex flex-col gap-1 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[var(--mc-muted-foreground)]">Spring Stiffness</span>
-                    <span className="font-mono">{params.stiffness}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={60}
-                    max={600}
-                    step={10}
-                    value={params.stiffness}
-                    onChange={(e) => {
-                      setParams((prev) => ({ ...prev, stiffness: Number(e.target.value) }));
-                    }}
-                  />
-                </label>
-                <label className="flex flex-col gap-1 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[var(--mc-muted-foreground)]">Spring Damping</span>
-                    <span className="font-mono">{params.damping}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={6}
-                    max={60}
-                    step={1}
-                    value={params.damping}
-                    onChange={(e) => {
-                      setParams((prev) => ({ ...prev, damping: Number(e.target.value) }));
-                    }}
-                  />
-                </label>
+                <Slider
+                  label="Spring Stiffness"
+                  showValue
+                  min={60}
+                  max={600}
+                  step={10}
+                  value={params.stiffness}
+                  onValueChange={(stiffness) => {
+                    setParams((prev) => ({ ...prev, stiffness }));
+                  }}
+                />
+                <Slider
+                  label="Spring Damping"
+                  showValue
+                  min={6}
+                  max={60}
+                  step={1}
+                  value={params.damping}
+                  onValueChange={(damping) => {
+                    setParams((prev) => ({ ...prev, damping }));
+                  }}
+                />
               </>
             ) : (
               <div className="flex items-center justify-between gap-2 text-xs">
-                <label className="inline-flex items-center gap-1.5">
-                  <input
-                    type="checkbox"
-                    checked={params.useCustomColor}
-                    onChange={(e) => {
-                      setParams((prev) => ({ ...prev, useCustomColor: e.target.checked }));
-                    }}
-                  />
-                  <span>Override color</span>
-                </label>
-                <input
-                  type="color"
-                  aria-label="Override effect color"
-                  disabled={!params.useCustomColor}
-                  value={params.color}
-                  onChange={(e) => {
-                    setParams((prev) => ({ ...prev, color: e.target.value }));
+                <Checkbox
+                  label="Override color"
+                  checked={params.useCustomColor}
+                  onCheckedChange={(checked) => {
+                    setParams((prev) => ({ ...prev, useCustomColor: checked }));
                   }}
-                  className="h-6 w-10 cursor-pointer border-0 bg-transparent disabled:opacity-40"
                 />
+                <label
+                  className={`relative flex items-center gap-1.5 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1 ${
+                    params.useCustomColor
+                      ? 'cursor-pointer hover:border-[var(--mc-primary)]'
+                      : 'opacity-40'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-5 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)]"
+                    style={{ backgroundColor: params.color }}
+                  />
+                  <span className="font-mono text-[11px]">{params.color}</span>
+                  <input
+                    type="color"
+                    aria-label="Override effect color"
+                    disabled={!params.useCustomColor}
+                    value={params.color}
+                    onChange={(e) => {
+                      setParams((prev) => ({ ...prev, color: e.target.value }));
+                    }}
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                  />
+                </label>
               </div>
             )}
 

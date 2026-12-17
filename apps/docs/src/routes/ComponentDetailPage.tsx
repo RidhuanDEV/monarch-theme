@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { ComponentPreview } from '@/components/docs/ComponentPreview';
 import { InstallPanel } from '@/components/docs/InstallPanel';
+import { LivePropPlayground } from '@/components/docs/LivePropPlayground';
 import type { TocHeading } from '@/components/docs/TableOfContents';
 import { CodeBlock } from '@/components/shared/CodeBlock';
 import { COMPONENT_DOCS, type ComponentDocSpec } from '@/examples/component-examples';
@@ -147,10 +148,11 @@ export function ComponentDetailPage() {
           </p>
         </header>
 
-        <section id="preview" className="scroll-mt-20 flex flex-col gap-3">
+        <section id="preview" className="scroll-mt-20 flex flex-col gap-4">
           <h2 className="font-[var(--mc-font-display)] text-xl font-bold text-[var(--mc-foreground)]">
             Interactive Preview
           </h2>
+          <LivePropPlayground slug={spec.slug} name={spec.name} />
           {spec.renderInteractiveHero()}
         </section>
 

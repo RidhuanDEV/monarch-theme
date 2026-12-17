@@ -174,13 +174,18 @@ describe('Monarch Docs Application', () => {
     expect(screen.getByText(/Untuk tim produk dan prototipe awal/i)).toBeTruthy();
   });
 
-  it('switches Theme Builder density, contrast, RTL direction, and generates validated JSON v1', async () => {
+  it('switches Theme Builder density, contrast, RTL direction via Monarch Select and generates validated JSON v1', async () => {
     const user = userEvent.setup();
     const { container } = renderRoute('/themes');
 
-    await user.selectOptions(await screen.findByLabelText('Density'), 'compact');
-    await user.selectOptions(screen.getByLabelText('Contrast mode'), 'high');
-    await user.selectOptions(screen.getByLabelText('Layout direction'), 'rtl');
+    await user.click(await screen.findByRole('combobox', { name: 'Density' }));
+    await user.click(screen.getByRole('option', { name: 'Compact' }));
+
+    await user.click(screen.getByRole('combobox', { name: 'Contrast mode' }));
+    await user.click(screen.getByRole('option', { name: 'High' }));
+
+    await user.click(screen.getByRole('combobox', { name: 'Layout direction' }));
+    await user.click(screen.getByRole('option', { name: 'RTL' }));
 
     expect(
       container.querySelector('[data-mc-density="compact"][data-mc-contrast="high"][dir="rtl"]'),
@@ -188,5 +193,17 @@ describe('Monarch Docs Application', () => {
 
     await user.click(screen.getByRole('button', { name: /Validated JSON \(v1\)/i }));
     expect(screen.getByText(/monarch-theme\.json/i)).toBeTruthy();
+  });
+
+  it('updates live Button instance and generated JSX in LivePropPlayground', async () => {
+    const user = userEvent.setup();
+    const { container } = renderRoute('/components/button');
+
+    const labelInput = await screen.findByLabelText('Playground button label');
+    await user.clear(labelInput);
+    await user.type(labelInput, 'Launch Cluster');
+
+    expect(screen.getByRole('button', { name: 'Launch Cluster' })).toBeTruthy();
+    expect(container.textContent).toContain('Launch Cluster');
   });
 });

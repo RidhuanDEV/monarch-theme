@@ -29,6 +29,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   Progress,
+  SearchInput,
   Select,
   SelectContent,
   SelectItem,
@@ -299,35 +300,27 @@ export function ComponentsIndexPage() {
 
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <label className="relative w-full sm:max-w-sm">
-              <Search
-                size={15}
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--mc-muted-foreground)]"
-              />
-              <input
-                type="search"
+            <div className="w-full sm:max-w-sm">
+              <SearchInput
                 value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                }}
+                onValueChange={setQuery}
                 placeholder="Filter components..."
                 aria-label="Filter components"
-                className="mc-focus-ring min-h-10 w-full rounded-[var(--mc-radius)] border border-[var(--mc-border)] bg-[var(--mc-surface)] pr-3 pl-9 text-sm text-[var(--mc-foreground)] placeholder:text-[var(--mc-muted-foreground)]"
+                clearable
               />
-            </label>
+            </div>
 
-            <button
-              type="button"
+            <Button
+              size="sm"
+              variant="outline"
               aria-pressed={sortAlpha}
+              leftIcon={<ArrowUpDown size={13} aria-hidden="true" />}
               onClick={() => {
                 setSortAlpha((prev) => !prev);
               }}
-              className="mc-focus-ring inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-surface)] px-3 text-xs font-medium text-[var(--mc-foreground)] hover:border-[var(--mc-primary)]"
             >
-              <ArrowUpDown size={13} aria-hidden="true" />
-              <span>{sortAlpha ? 'Sorted: A–Z' : 'Sort: Curated'}</span>
-            </button>
+              {sortAlpha ? 'Sorted: A–Z' : 'Sort: Curated'}
+            </Button>
           </div>
 
           <div

@@ -36,7 +36,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Slider,
   StatCard,
+  Textarea,
 } from '@monarch/react';
 
 import { CodeBlock } from '@/components/shared/CodeBlock';
@@ -481,7 +483,12 @@ ${selector} {
               ).map(([key, label]) => (
                 <label key={key} className="flex flex-col gap-1 text-xs">
                   <span className="font-medium text-[var(--mc-muted-foreground)]">{label}</span>
-                  <div className="flex items-center gap-2 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1.5">
+                  <div className="mc-focus-ring relative flex items-center gap-2 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1.5 transition-colors hover:border-[var(--mc-primary)]">
+                    <span
+                      aria-hidden="true"
+                      className="h-4 w-5 shrink-0 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] shadow-xs"
+                      style={{ backgroundColor: config[key] }}
+                    />
                     <input
                       type="color"
                       aria-label={`${label} color`}
@@ -489,7 +496,7 @@ ${selector} {
                       onChange={(e) => {
                         updateColor(key, e.target.value);
                       }}
-                      className="h-5 w-6 cursor-pointer border-0 bg-transparent p-0"
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                     />
                     <span className="font-mono text-[11px] text-[var(--mc-foreground)]">
                       {config[key]}
@@ -531,199 +538,194 @@ ${selector} {
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-xs">
-              <label className="flex flex-col gap-1">
-                <span className="text-[var(--mc-muted-foreground)]">Density</span>
-                <select
-                  aria-label="Density"
+            <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-3">
+              <div className="flex flex-col gap-1">
+                <span className="font-medium text-[var(--mc-muted-foreground)]">Density</span>
+                <Select
                   value={config.density}
-                  onChange={(e) => {
-                    const v = e.target.value;
+                  onValueChange={(v) => {
                     if (v === 'compact' || v === 'comfortable' || v === 'spacious') {
                       setConfig((prev) => ({ ...prev, density: v }));
                     }
                   }}
-                  className="rounded border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1.5"
                 >
-                  <option value="compact">Compact</option>
-                  <option value="comfortable">Comfort</option>
-                  <option value="spacious">Spacious</option>
-                </select>
-              </label>
+                  <SelectTrigger aria-label="Density">
+                    <SelectValue placeholder="Density" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="compact">Compact</SelectItem>
+                    <SelectItem value="comfortable">Comfort</SelectItem>
+                    <SelectItem value="spacious">Spacious</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-              <label className="flex flex-col gap-1">
-                <span className="text-[var(--mc-muted-foreground)]">Contrast</span>
-                <select
-                  aria-label="Contrast mode"
+              <div className="flex flex-col gap-1">
+                <span className="font-medium text-[var(--mc-muted-foreground)]">Contrast</span>
+                <Select
                   value={config.contrast}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     setConfig((prev) => ({
                       ...prev,
-                      contrast: e.target.value === 'high' ? 'high' : 'normal',
+                      contrast: v === 'high' ? 'high' : 'normal',
                     }));
                   }}
-                  className="rounded border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1.5"
                 >
-                  <option value="normal">Normal</option>
-                  <option value="high">High</option>
-                </select>
-              </label>
+                  <SelectTrigger aria-label="Contrast mode">
+                    <SelectValue placeholder="Contrast" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="normal">Normal</SelectItem>
+                    <SelectItem value="high">High</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-              <label className="flex flex-col gap-1">
-                <span className="text-[var(--mc-muted-foreground)]">Direction</span>
-                <select
-                  aria-label="Layout direction"
+              <div className="flex flex-col gap-1">
+                <span className="font-medium text-[var(--mc-muted-foreground)]">Direction</span>
+                <Select
                   value={config.direction}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     setConfig((prev) => ({
                       ...prev,
-                      direction: e.target.value === 'rtl' ? 'rtl' : 'ltr',
+                      direction: v === 'rtl' ? 'rtl' : 'ltr',
                     }));
                   }}
-                  className="rounded border border-[var(--mc-border)] bg-[var(--mc-background)] px-2 py-1.5"
                 >
-                  <option value="ltr">LTR</option>
-                  <option value="rtl">RTL</option>
-                </select>
-              </label>
+                  <SelectTrigger aria-label="Layout direction">
+                    <SelectValue placeholder="Direction" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ltr">LTR</SelectItem>
+                    <SelectItem value="rtl">RTL</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
 
-            <label className="flex flex-col gap-1.5 text-xs">
-              <div className="flex justify-between">
-                <span className="font-medium text-[var(--mc-muted-foreground)]">Border Radius</span>
-                <span className="font-mono text-[var(--mc-foreground)]">{config.radiusPx}px</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={16}
-                step={1}
-                value={config.radiusPx}
-                onChange={(e) => {
-                  setConfig((prev) => ({
-                    ...prev,
-                    presetName: 'Custom',
-                    radiusPx: Number(e.target.value),
-                  }));
-                }}
-              />
-            </label>
+            <Slider
+              label="Border Radius"
+              showValue
+              min={0}
+              max={16}
+              step={1}
+              value={config.radiusPx}
+              formatValue={(val) => `${String(val)}px`}
+              onValueChange={(radiusPx) => {
+                setConfig((prev) => ({
+                  ...prev,
+                  presetName: 'Custom',
+                  radiusPx,
+                }));
+              }}
+            />
 
-            <label className="flex flex-col gap-1.5 text-xs">
+            <div className="flex flex-col gap-1.5 text-xs">
               <span className="font-medium text-[var(--mc-muted-foreground)]">Font Stack</span>
-              <select
+              <Select
                 value={config.fontFamily}
-                onChange={(e) => {
+                onValueChange={(fontFamily) => {
                   setConfig((prev) => ({
                     ...prev,
                     presetName: 'Custom',
-                    fontFamily: e.target.value,
+                    fontFamily,
                   }));
                 }}
-                className="mc-focus-ring rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2.5 py-2 text-xs text-[var(--mc-foreground)]"
               >
-                {FONT_OPTIONS.map((opt) => (
-                  <option key={opt.label} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <SelectTrigger aria-label="Font stack">
+                  <SelectValue placeholder="Choose font stack" />
+                </SelectTrigger>
+                <SelectContent>
+                  {FONT_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.label} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            <label className="flex flex-col gap-1.5 text-xs">
-              <div className="flex justify-between">
-                <span className="font-medium text-[var(--mc-muted-foreground)]">
-                  Glow Intensity
-                </span>
-                <span className="font-mono text-[var(--mc-foreground)]">
-                  {config.glowIntensity.toFixed(2)}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={config.glowIntensity}
-                onChange={(e) => {
-                  setConfig((prev) => ({
-                    ...prev,
-                    presetName: 'Custom',
-                    glowIntensity: Number(e.target.value),
-                  }));
-                }}
-              />
-            </label>
+            <Slider
+              label="Glow Intensity"
+              showValue
+              min={0}
+              max={1}
+              step={0.05}
+              value={config.glowIntensity}
+              formatValue={(val) => val.toFixed(2)}
+              onValueChange={(glowIntensity) => {
+                setConfig((prev) => ({
+                  ...prev,
+                  presetName: 'Custom',
+                  glowIntensity,
+                }));
+              }}
+            />
 
-            <label className="flex flex-col gap-1.5 text-xs">
-              <div className="flex justify-between">
-                <span className="font-medium text-[var(--mc-muted-foreground)]">
-                  Motion Duration
-                </span>
-                <span className="font-mono text-[var(--mc-foreground)]">
-                  {config.motionDurationMs}ms
-                </span>
-              </div>
-              <input
-                type="range"
-                min={80}
-                max={400}
-                step={10}
-                value={config.motionDurationMs}
-                onChange={(e) => {
-                  setConfig((prev) => ({
-                    ...prev,
-                    presetName: 'Custom',
-                    motionDurationMs: Number(e.target.value),
-                  }));
-                }}
-              />
-            </label>
+            <Slider
+              label="Motion Duration"
+              showValue
+              min={80}
+              max={400}
+              step={10}
+              value={config.motionDurationMs}
+              formatValue={(val) => `${String(val)}ms`}
+              onValueChange={(motionDurationMs) => {
+                setConfig((prev) => ({
+                  ...prev,
+                  presetName: 'Custom',
+                  motionDurationMs,
+                }));
+              }}
+            />
 
             <div className="flex flex-wrap gap-2 border-t border-[var(--mc-border)] pt-4">
-              <button
-                type="button"
+              <Button
+                size="sm"
+                variant="default"
+                className="flex-1"
+                leftIcon={
+                  copied ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )
+                }
                 onClick={() => {
                   void handleCopy();
                 }}
-                className="mc-focus-ring inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-[var(--mc-radius-xs)] bg-[var(--mc-primary)] px-3 text-xs font-semibold text-[var(--mc-primary-foreground)]"
               >
-                {copied ? (
-                  <Check size={14} aria-hidden="true" />
-                ) : (
-                  <Copy size={14} aria-hidden="true" />
-                )}
-                <span>{copied ? 'Copied' : `Copy ${exportFormat.toUpperCase()}`}</span>
-              </button>
-              <button
-                type="button"
+                {copied ? 'Copied' : `Copy ${exportFormat.toUpperCase()}`}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                leftIcon={<Download size={14} aria-hidden="true" />}
                 onClick={handleDownload}
-                className="mc-focus-ring inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-3 text-xs font-medium text-[var(--mc-foreground)] hover:border-[var(--mc-primary)]"
               >
-                <Download size={14} aria-hidden="true" />
-                <span>.{exportFormat}</span>
-              </button>
-              <button
-                type="button"
+                .{exportFormat}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                leftIcon={<Save size={14} aria-hidden="true" />}
                 onClick={handleSave}
-                className="mc-focus-ring inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-3 text-xs font-medium text-[var(--mc-foreground)] hover:border-[var(--mc-primary)]"
               >
-                <Save size={14} aria-hidden="true" />
-                <span>{savedNotice ? 'Saved' : 'Save'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleReset}
+                {savedNotice ? 'Saved' : 'Save'}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
                 aria-label="Reset theme controls"
-                className="mc-focus-ring inline-flex min-h-9 items-center justify-center rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-2.5 text-xs text-[var(--mc-muted-foreground)] hover:text-[var(--mc-foreground)]"
+                onClick={handleReset}
               >
                 <RotateCcw size={14} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             <div className="flex flex-col gap-2 border-t border-[var(--mc-border)] pt-4 text-xs">
               <span className="font-semibold text-[var(--mc-foreground)]">Import Theme JSON</span>
-              <textarea
+              <Textarea
                 aria-label="Theme JSON import"
                 rows={3}
                 value={importDraft}
@@ -731,16 +733,16 @@ ${selector} {
                   setImportDraft(e.target.value);
                 }}
                 placeholder='{"version": 1, "name": "Brand", "tokens": {"--mc-primary": "#34d399"}}'
-                className="rounded border border-[var(--mc-border)] bg-[var(--mc-background)] p-2 font-mono text-[11px]"
+                className="font-mono text-[11px]"
               />
-              <button
-                type="button"
+              <Button
+                size="sm"
+                variant="outline"
+                leftIcon={<Upload size={13} aria-hidden="true" />}
                 onClick={handleImportJson}
-                className="mc-focus-ring inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[var(--mc-radius-xs)] border border-[var(--mc-border)] bg-[var(--mc-background)] px-3 font-medium hover:border-[var(--mc-primary)]"
               >
-                <Upload size={13} aria-hidden="true" />
-                <span>Validate &amp; Import JSON</span>
-              </button>
+                Validate &amp; Import JSON
+              </Button>
               {importFeedback ? (
                 <p role="status" className="text-[11px] text-[var(--mc-primary)]">
                   {importFeedback}

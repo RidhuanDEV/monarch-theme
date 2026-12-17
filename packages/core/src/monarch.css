@@ -530,3 +530,44 @@
     border-inline-end-width: 2px;
   }
 }
+
+@layer monarch.base {
+  /* Custom Monarch Theme Scrollbars scoped to themed roots & descendants (no destructive global * reset) */
+  :where(:root, [data-theme], [data-mc-theme], [data-mc-surface]),
+  :where([data-theme], [data-mc-theme], [data-mc-surface]) * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--mc-primary) 45%, var(--mc-border))
+      var(--mc-background);
+  }
+
+  :where(:root, [data-theme], [data-mc-theme], [data-mc-surface])::-webkit-scrollbar,
+  :where([data-theme], [data-mc-theme], [data-mc-surface]) *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  :where(:root, [data-theme], [data-mc-theme], [data-mc-surface])::-webkit-scrollbar-track,
+  :where([data-theme], [data-mc-theme], [data-mc-surface]) *::-webkit-scrollbar-track {
+    background: color-mix(in srgb, var(--mc-surface) 75%, var(--mc-background));
+  }
+
+  :where(:root, [data-theme], [data-mc-theme], [data-mc-surface])::-webkit-scrollbar-thumb,
+  :where([data-theme], [data-mc-theme], [data-mc-surface]) *::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--mc-primary) 42%, var(--mc-border));
+    border-radius: var(--mc-radius-xs, 2px);
+    border: 1.5px solid transparent;
+    background-clip: padding-box;
+  }
+
+  :where(:root, [data-theme], [data-mc-theme], [data-mc-surface])::-webkit-scrollbar-thumb:hover,
+  :where([data-theme], [data-mc-theme], [data-mc-surface]) *::-webkit-scrollbar-thumb:hover {
+    background: var(--mc-primary);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  :where(:root, [data-theme], [data-mc-theme], [data-mc-surface])::-webkit-scrollbar-corner,
+  :where([data-theme], [data-mc-theme], [data-mc-surface]) *::-webkit-scrollbar-corner {
+    background: var(--mc-background);
+  }
+}

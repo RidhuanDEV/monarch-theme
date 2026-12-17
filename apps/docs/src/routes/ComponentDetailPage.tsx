@@ -12,6 +12,7 @@ import {
   type EnterpriseComponentDocSpec,
 } from '@/examples/enterprise-component-examples';
 import { PHASE4_5_COMPONENT_DOCS } from '@/examples/phase4-5-examples';
+import { V03_COMPONENT_DOCS } from '@/examples/v03-examples';
 import { DocsLayout } from '@/layouts/DocsLayout';
 import { COMPONENT_CATALOG } from '@/lib/navigation';
 
@@ -26,7 +27,12 @@ function resolveSpec(slug: string | undefined): AnyComponentSpec | null {
   if (slug === 'button' || slug === 'select' || slug === 'popover' || slug === 'dialog') {
     return COMPONENT_DOCS[slug];
   }
-  return ENTERPRISE_COMPONENT_DOCS[slug] ?? PHASE4_5_COMPONENT_DOCS[slug] ?? null;
+  return (
+    ENTERPRISE_COMPONENT_DOCS[slug] ??
+    PHASE4_5_COMPONENT_DOCS[slug] ??
+    V03_COMPONENT_DOCS[slug] ??
+    null
+  );
 }
 
 function isLegacySpec(spec: AnyComponentSpec): spec is ComponentDocSpec {

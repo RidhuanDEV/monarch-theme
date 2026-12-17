@@ -55,6 +55,10 @@
       "types": "./dist/components/dialog.d.ts",
       "import": "./dist/components/dialog.js"
     },
+    "./editors": {
+      "types": "./dist/components/editors.d.ts",
+      "import": "./dist/components/editors.js"
+    },
     "./feedback": {
       "types": "./dist/components/feedback.d.ts",
       "import": "./dist/components/feedback.js"
@@ -83,6 +87,10 @@
       "types": "./dist/components/select.d.ts",
       "import": "./dist/components/select.js"
     },
+    "./shell": {
+      "types": "./dist/components/shell.d.ts",
+      "import": "./dist/components/shell.js"
+    },
     "./tabs": {
       "types": "./dist/components/tabs.d.ts",
       "import": "./dist/components/tabs.js"
@@ -94,6 +102,10 @@
     "./typography": {
       "types": "./dist/components/typography.d.ts",
       "import": "./dist/components/typography.js"
+    },
+    "./workflow": {
+      "types": "./dist/components/workflow.d.ts",
+      "import": "./dist/components/workflow.js"
     },
     "./provider": {
       "types": "./dist/providers/monarch-provider.d.ts",

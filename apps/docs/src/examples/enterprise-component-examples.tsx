@@ -111,16 +111,7 @@ function InputHeroPreview() {
 </FormField>
 <PasswordInput aria-label="API Secret" defaultValue="mc_live_98341" />`}
       controls={
-        <label className="inline-flex items-center gap-2 text-xs text-[var(--mc-muted-foreground)]">
-          <input
-            type="checkbox"
-            checked={errorMode}
-            onChange={(e) => {
-              setErrorMode(e.target.checked);
-            }}
-          />
-          <span>Simulate Error</span>
-        </label>
+        <Checkbox label="Simulate Error" checked={errorMode} onCheckedChange={setErrorMode} />
       }
     >
       <div className="flex w-full max-w-md flex-col gap-4">

@@ -250,6 +250,48 @@ function renderMiniPreview(slug: string) {
           </Badge>
         </div>
       );
+    case 'shell':
+      return (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge variant="primary" size="sm">
+            AppShell
+          </Badge>
+          <Badge variant="outline" size="sm">
+            TreeView
+          </Badge>
+          <Badge variant="outline" size="sm">
+            ContextMenu
+          </Badge>
+        </div>
+      );
+    case 'editors':
+      return (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge variant="success" size="sm">
+            +12 Diff
+          </Badge>
+          <Badge variant="primary" size="sm">
+            JSON
+          </Badge>
+          <Badge variant="outline" size="sm">
+            Cron
+          </Badge>
+        </div>
+      );
+    case 'workflow':
+      return (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge variant="primary" size="sm">
+            DAG Canvas
+          </Badge>
+          <Badge variant="info" size="sm">
+            Gantt
+          </Badge>
+          <Badge variant="outline" size="sm">
+            AND/OR
+          </Badge>
+        </div>
+      );
     default:
       return (
         <span className="font-mono text-xs text-[var(--mc-muted-foreground)]">

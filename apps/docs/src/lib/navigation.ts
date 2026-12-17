@@ -178,6 +178,24 @@ export const SIDEBAR_NAV: readonly NavSection[] = [
         keywords: ['kanban', 'rbac', 'terminal', 'chat', 'ai', 'timeline'],
       },
       {
+        title: 'App Shell & TreeView',
+        href: '/components/shell',
+        badge: 'stable',
+        keywords: ['appshell', 'sidebar', 'workspace', 'treeview', 'contextmenu', 'hovercard'],
+      },
+      {
+        title: 'Diff, JSON & Cron Editors',
+        href: '/components/editors',
+        badge: 'stable',
+        keywords: ['diff', 'json', 'env', 'keyvalue', 'cron', 'markdown'],
+      },
+      {
+        title: 'Workflow, Gantt & Scheduler',
+        href: '/components/workflow',
+        badge: 'stable',
+        keywords: ['workflow', 'dag', 'filter', 'gantt', 'scheduler', 'calendar'],
+      },
+      {
         title: 'System Panel & Layout',
         href: '/components/system-panel',
         badge: 'stable',
@@ -388,6 +406,33 @@ export const COMPONENT_CATALOG: readonly ComponentCatalogEntry[] = [
     registryName: 'enterprise',
     description:
       'KanbanBoard (DnD + keyboard move), Timeline, RBAC PermissionMatrix, TerminalViewer log stream, and streaming AI ChatInterface with tool calls and token usage.',
+  },
+  {
+    slug: 'shell',
+    name: 'App Shell, Sidebar, TreeView & Menus',
+    category: 'Navigation',
+    status: 'stable',
+    registryName: 'shell',
+    description:
+      'AppShell, CollapsibleSidebar, WorkspaceSwitcher, accessible TreeView/FileTree, right-click ContextMenu, and HoverCard.',
+  },
+  {
+    slug: 'editors',
+    name: 'Code Diff, JSON, Key-Value & Cron Editors',
+    category: 'Data Display',
+    status: 'stable',
+    registryName: 'editors',
+    description:
+      'Unified/split DiffViewer, searchable JsonViewer, secret-masked KeyValueEditor, 5-field CronBuilder, and zero-XSS MarkdownRenderer.',
+  },
+  {
+    slug: 'workflow',
+    name: 'Workflow DAG, Filter Builder, Gantt & Scheduler',
+    category: 'Monarch Signature',
+    status: 'stable',
+    registryName: 'workflow',
+    description:
+      'Interactive WorkflowCanvas (DAG), composable AND/OR FilterExpressionBuilder, GanttTimeline, and CalendarScheduler.',
   },
 ] as const;
 

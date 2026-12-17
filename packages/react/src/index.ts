@@ -168,6 +168,59 @@ export {
 } from './components/blocks.js';
 
 export {
+  AppShell,
+  CollapsibleSidebar,
+  ContextMenu,
+  HoverCard,
+  TreeView,
+  WorkspaceSwitcher,
+  type AppShellProps,
+  type CollapsibleSidebarProps,
+  type ContextMenuItemDef,
+  type ContextMenuProps,
+  type HoverCardProps,
+  type SidebarNavItem,
+  type TreeNodeItem,
+  type TreeViewProps,
+  type WorkspaceOption,
+  type WorkspaceSwitcherProps,
+} from './components/shell.js';
+
+export {
+  computeLineDiff,
+  CronBuilder,
+  describeCron,
+  DiffViewer,
+  JsonViewer,
+  KeyValueEditor,
+  MarkdownRenderer,
+  type CronBuilderProps,
+  type DiffLine,
+  type DiffViewerProps,
+  type JsonViewerProps,
+  type KeyValueEditorProps,
+  type KeyValuePair,
+  type MarkdownRendererProps,
+} from './components/editors.js';
+
+export {
+  CalendarScheduler,
+  FilterExpressionBuilder,
+  GanttTimeline,
+  WorkflowCanvas,
+  type CalendarSchedulerProps,
+  type FilterExpressionBuilderProps,
+  type FilterExpressionGroup,
+  type FilterRuleItem,
+  type GanttTaskItem,
+  type GanttTimelineProps,
+  type ScheduledEventItem,
+  type WorkflowCanvasProps,
+  type WorkflowEdgeDef,
+  type WorkflowNodeDef,
+} from './components/workflow.js';
+
+export {
   Dialog,
   DialogClose,
   DialogContent,

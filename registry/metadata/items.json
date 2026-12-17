@@ -463,6 +463,72 @@
           "type": "registry:block"
         }
       ]
+    },
+    {
+      "name": "shell",
+      "type": "registry:ui",
+      "title": "App Shell, Sidebar, TreeView & Menus",
+      "description": "Enterprise navigation shell primitives: AppShell, CollapsibleSidebar, WorkspaceSwitcher, TreeView/FileTree, ContextMenu, and HoverCard.",
+      "categories": ["navigation", "layout"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@monarch/monarch-provider", "@monarch/select"],
+      "files": [
+        {
+          "source": "packages/react/src/components/shell.tsx",
+          "path": "components/ui/shell.tsx",
+          "target": "components/ui/shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editors",
+      "type": "registry:ui",
+      "title": "Code Diff, JSON Inspector, Key-Value & Cron Editors",
+      "description": "Developer and DevOps primitives: unified/split DiffViewer, collapsible JsonViewer, masked KeyValueEditor, CronBuilder, and zero-XSS MarkdownRenderer.",
+      "categories": ["enterprise", "data-display"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@monarch/monarch-provider",
+        "@monarch/button",
+        "@monarch/feedback",
+        "@monarch/input",
+        "@monarch/select"
+      ],
+      "files": [
+        {
+          "source": "packages/react/src/components/editors.tsx",
+          "path": "components/ui/editors.tsx",
+          "target": "components/ui/editors.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workflow",
+      "type": "registry:block",
+      "title": "Workflow DAG Canvas, Filter Builder, Gantt & Scheduler",
+      "description": "Interactive WorkflowCanvas/DagViewer, composable AND/OR FilterExpressionBuilder, GanttTimeline, and CalendarScheduler.",
+      "categories": ["enterprise", "data-display"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@monarch/monarch-provider",
+        "@monarch/button",
+        "@monarch/feedback",
+        "@monarch/input",
+        "@monarch/select"
+      ],
+      "files": [
+        {
+          "source": "packages/react/src/components/workflow.tsx",
+          "path": "components/ui/workflow.tsx",
+          "target": "components/ui/workflow.tsx",
+          "type": "registry:block"
+        }
+      ]
     }
   ]
 }

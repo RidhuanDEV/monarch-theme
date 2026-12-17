@@ -1,19 +1,19 @@
 # Monarch Theme — Component Coverage Matrix
 
-**Last Updated:** 2026-12-17 (Post Phase 1–7 Verification & Benchmarks)  
+**Last Updated:** 2026-12-17 (Final Phase 0–10 Release Readiness)  
 **Legend:** `Production Ready` | `Requires Minor Enhancement` | `In Progress` | `Planned` | `Missing`
 
 > Components are tracked as distinct composable primitives (sub-parts and trivial aliases are listed in parentheses rather than counted separately).
 
-## Summary Counts (Verified Current State)
+## Summary Counts (Verified Final State)
 
 - **Existing `@monarch/react` components audited:** 4 (`Button`, `Dialog`, `Popover`, `Select`) + 1 `MonarchProvider`
 - **Existing components enhanced:** 4 (`MonarchProvider` v2, `Button`, `Dialog`, `Popover` docs/alignment)
-- **New component modules implemented:** 15 (`layout`/`SystemPanel`, `typography`, `input`/`FormField`, `checkbox`/`Switch`/`RadioGroup`/`Slider`, `tabs`, `accordion`, `feedback`, `toast`, `card`/`StatCard`/`Avatar`, `navigation`, `command`/`Drawer`/`Tooltip`, `data-table` with virtualization + `manualMode`, `charts`, `advanced-forms`, `enterprise`) + `VisuallyHidden` + 5 shared enterprise hooks
-- **Total stable registry items (`@monarch`):** 21 (2 foundation + 19 UI component modules)
+- **New component & block modules implemented:** 16 (`layout`/`SystemPanel`, `typography`, `input`/`FormField`, `checkbox`/`Switch`/`RadioGroup`/`Slider`, `tabs`, `accordion`, `feedback`, `toast`, `card`/`StatCard`/`Avatar`, `navigation`, `command`/`Drawer`/`Tooltip`, `data-table` with virtualization + `manualMode`, `charts`, `advanced-forms`, `enterprise`, `blocks`) + `VisuallyHidden` + 5 shared enterprise hooks
+- **Total stable registry items (`@monarch`):** 22 (2 foundation + 19 UI component modules + 1 UI blocks template pack)
 - **Components consolidated:** 5 (`SystemPanel`+`Surface`, `Separator`+`Divider`, `Dialog`+`AlertDialog`, `Drawer`+`Sheet`, `Badge`+`Tag`)
 - **Components deprecated:** 0
-- **Automated tests passing:** 45 Vitest tests (10 test files, incl. `axe-core` WCAG 2.2 checks) + 3 consumer fixture tests + 36 legacy Web Component checks
+- **Automated tests passing:** 49 Vitest tests (11 test files, incl. `axe-core` WCAG 2.2 checks) + 3 consumer fixture tests + 36 legacy Web Component checks
 - **Legacy Web Components preserved:** 36 custom elements (`pnpm wc:test` passing)
 
 ---
@@ -104,14 +104,14 @@
 
 ## 10. Charts, Productivity, Admin, DevOps, Workflow, AI & Blocks (`§5.10–§5.20`)
 
-| Domain Module                                   | Scope                                                                                                                     | Path                                               | Status             | Priority | Tests        | Docs                         |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------ | -------- | ------------ | ---------------------------- |
-| Charts & Data Viz (`§5.10`)                     | `ChartContainer` (WCAG table toggle + CSV), `LineChart`, `AreaChart`, `BarChart`, `DonutChart`, `Sparkline`, `GaugeChart` | `packages/react/src/components/charts.tsx`         | Production Ready   | P2       | Vitest + axe | `/components/charts`         |
-| Project Management (`§5.11`)                    | `KanbanBoard` (DnD + keyboard column move), `Timeline`                                                                    | `packages/react/src/components/enterprise.tsx`     | Production Ready   | P3       | Vitest + axe | `/components/enterprise`     |
-| File & Media (`§5.12`)                          | `FileUpload` dropzone (size/type validation, preview list)                                                                | `packages/react/src/components/advanced-forms.tsx` | Production Ready   | P2       | Vitest + axe | `/components/advanced-forms` |
-| Enterprise & Admin (`§5.13`)                    | `PermissionMatrix` (RBAC toggle grid)                                                                                     | `packages/react/src/components/enterprise.tsx`     | Production Ready   | P3       | Vitest + axe | `/components/enterprise`     |
-| Developer & DevOps (`§5.14`)                    | `TerminalViewer` (level filter, copy, clear)                                                                              | `packages/react/src/components/enterprise.tsx`     | Production Ready   | P3       | Vitest + axe | `/components/enterprise`     |
-| AI & Chat (`§5.16`)                             | `ChatInterface` (streaming, cancel, regenerate, tool call badges), `TokenUsageIndicator`                                  | `packages/react/src/components/enterprise.tsx`     | Production Ready   | P3       | Vitest + axe | `/components/enterprise`     |
-| Data & Workflow (`§5.15`)                       | `SchemaBrowser`, `FilterExpressionBuilder`, `WorkflowCanvas`, `DagViewer`                                                 | Optional subpath modules                           | Planned (Phase 8+) | P3       | Pending      | Pending                      |
-| Communication, Auth & Marketing (`§5.17–§5.19`) | `CommentThread`, `LoginForm`, `RegistrationForm`, `HeroSection`, `FeatureGrid`, `PricingTable`                            | Phase 8 UI Blocks                                  | Planned (Phase 8)  | P3–P4    | Pending      | Pending                      |
-| Motion Primitives (`§5.20`)                     | `Fade`, `Slide`, `Scale`, `Collapse`, `ScrollProgress`, `SortableList`                                                    | Optional subpath modules                           | Planned (Phase 8+) | P3       | Pending      | Pending                      |
+| Domain Module                | Scope                                                                                                                       | Path                                               | Status              | Priority | Tests        | Docs                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------- | -------- | ------------ | ---------------------------- |
+| Charts & Data Viz (`§5.10`)  | `ChartContainer` (WCAG table toggle + CSV), `LineChart`, `AreaChart`, `BarChart`, `DonutChart`, `Sparkline`, `GaugeChart`   | `packages/react/src/components/charts.tsx`         | Production Ready    | P2       | Vitest + axe | `/components/charts`         |
+| Project Management (`§5.11`) | `KanbanBoard` (DnD + keyboard column move), `Timeline`                                                                      | `packages/react/src/components/enterprise.tsx`     | Production Ready    | P3       | Vitest + axe | `/components/enterprise`     |
+| File & Media (`§5.12`)       | `FileUpload` dropzone (size/type validation, preview list)                                                                  | `packages/react/src/components/advanced-forms.tsx` | Production Ready    | P2       | Vitest + axe | `/components/advanced-forms` |
+| Enterprise & Admin (`§5.13`) | `PermissionMatrix` (RBAC toggle grid)                                                                                       | `packages/react/src/components/enterprise.tsx`     | Production Ready    | P3       | Vitest + axe | `/components/enterprise`     |
+| Developer & DevOps (`§5.14`) | `TerminalViewer` (level filter, copy, clear)                                                                                | `packages/react/src/components/enterprise.tsx`     | Production Ready    | P3       | Vitest + axe | `/components/enterprise`     |
+| AI & Chat (`§5.16`)          | `ChatInterface` (streaming, cancel, regenerate, tool call badges), `TokenUsageIndicator`                                    | `packages/react/src/components/enterprise.tsx`     | Production Ready    | P3       | Vitest + axe | `/components/enterprise`     |
+| Data & Workflow (`§5.15`)    | `SchemaBrowser`, `FilterExpressionBuilder`, `WorkflowCanvas`, `DagViewer`                                                   | Optional subpath modules                           | Planned (Phase 8+)  | P3       | Pending      | Pending                      |
+| Enterprise UI Blocks (`§10`) | `AuthBlock`, `AnalyticsDashboardBlock`, `RbacConsoleBlock`, `DevOpsMonitorBlock`, `AiWorkspaceBlock`, `PricingSectionBlock` | `packages/react/src/components/blocks.tsx`         | Production Ready    | P2       | Vitest + axe | `/blocks`                    |
+| Motion Primitives (`§5.20`)  | `Fade`, `Slide`, `Scale`, `Collapse`, `ScrollProgress`, `SortableList`                                                      | Optional subpath modules                           | Planned (Post-v0.2) | P3       | Pending      | Pending                      |

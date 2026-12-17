@@ -1,23 +1,88 @@
 # Monarch Theme (`monarch-theme`)
 
-Zero-dependency, framework-agnostic Vanilla Web Components (`<monarch-*>`) in the **Solo Leveling System HUD** aesthetic — built as a 1:1 architectural counterpart to [`sakuga-vfx`](https://github.com/RidhuanDEV/sakuga-vfx).
+An enterprise-grade React & Web Component design system in the **Monarch Futuristic System HUD** aesthetic — engineered for SaaS platforms, analytics dashboards, RBAC administration, DevOps telemetry, and AI workspaces.
 
-Every component `.js` file is completely self-contained (with `core.js` stamped inline between `// >>> monarch core` markers), uses Shadow DOM + `ElementInternals` (`new FormData(form)` ready), renders overlays in the browser Top Layer (`popover="manual"`), supports full keyboard & screen-reader accessibility, adapts cleanly to Dark & Light modes via `--mc-*` tokens, and honours `prefers-reduced-motion`.
+- **Live Interactive Docs & Theme Builder:** https://mnrch-theme.cloud.run (Cloud Run: https://monarch-theme-zshwayzeva-ue.a.run.app)
+- **Registry Compatibility:** 22 validated shadcn-compatible `@monarch/*` source-copy items + npm subpath exports
+- **Accessibility Target:** WCAG 2.2 AA (automated `axe-core` + keyboard navigation + high-contrast + RTL + `prefers-reduced-motion`)
+- **Zero Lock-in:** Install via npm packages (`@monarch/core`, `@monarch/react`), copy source via `shadcn` / `monarch-ui` CLI, or drop in the 36 standalone zero-dependency Vanilla Web Components.
 
-## Highlights
+---
 
-- **33 Core UI Controls** matching the full `sakuga-vfx` catalog:
-  `accordion`, `alert`, `button`, `calendar`, `card`, `checkbox`, `color`, `combobox`, `command`, `copy`, `counter`, `drawer`, `input`, `like`, `menu`, `modal`, `otp`, `pagination`, `progress`, `radio`, `rating`, `select`, `slider`, `sortable`, `spinner`, `stepper`, `tabs`, `tags`, `textarea`, `toast`, `toggle`, `tooltip`, `upload`
-- **Monarch System HUD Pack** (`window.js`):
-  - `<monarch-window>` — Broken-edge `[ ! ]` System Notification window
-  - `<monarch-change>` — `[Old Rank] -> chevrons -> [New Rank]` transition card with `.pulse()`
-  - `<monarch-backdrop>` — Edge luminescence and diagonal HUD light streaks
-- **Top-Layer Popovers:** `monarch-select`, `monarch-combobox`, `monarch-menu`, and `monarch-tooltip` render via `popover="manual"` so dropdowns never clip inside modals or scroll containers.
-- **TypeScript Support:** Full JSX & `HTMLElementTagNameMap` declarations in [`types-monarch-theme.d.ts`](./types-monarch-theme.d.ts).
+## Monorepo Architecture
 
-## Quick Start
+| Package / App | Description | Key Highlights |
+| --- | --- | --- |
+| [`packages/core`](./packages/core) (`@monarch/core`) | Framework-agnostic CSS tokens (`--mc-*`), versioned JSON theme engine (`v1`), WCAG 2.2 contrast utilities, spring physics, Canvas 2D VFX, and opt-in Web Audio SFX | Zero runtime deps, Dark/Light/High-Contrast/Compact/Spacious/RTL, prototype-pollution & CSS-injection hardened JSON parser |
+| [`packages/react`](./packages/react) (`@monarch/react`) | Accessible React 18/19 component library, enterprise charts, virtualized DataTable, advanced forms, RBAC/DevOps/AI modules, and 6 composable application blocks | 19 component modules + 6 UI blocks, independent tree-shakeable subpath exports (`./data-table`, `./charts`, `./forms`, `./enterprise`, `./blocks`), `'use client'` preserved |
+| [`packages/cli`](./packages/cli) (`monarch-ui`) | Zero-dependency CLI for initializing tokens and installing registry items | `init`, `add`, `list`, `diff`, `doctor` with safe non-destructive conflict handling |
+| [`registry`](./registry) | Single-source-of-truth shadcn-compatible registry (`@monarch/*`) | 22 validated items (`2` foundation + `19` component modules + `1` UI blocks pack), DAG & zero-drift verified |
+| [`apps/docs`](./apps/docs) (`@monarch/docs`) | Interactive documentation portal, `/components` catalog, `/blocks` showcase, `/themes` Theme Builder, and `/engine/playground` | Fine-grained Shiki JS highlighter (`2.8 MB` dist, zero WASM, zero Vite chunk warnings) |
+| Root `*.js` | 33 standalone Vanilla Web Components + 3 System HUD elements (`window.js`) | Shadow DOM + `ElementInternals` (`FormData` ready) + Top-Layer `popover="manual"`, 100% preserved & tested |
 
-Drop any control `<script>` tag into plain HTML, React, Vue, or Svelte:
+---
+
+## Quick Start (React & Next.js / Vite)
+
+### Option 1: Install Source via shadcn Registry
+
+```bash
+npx shadcn@latest add https://mnrch-theme.cloud.run/r/button.json
+npx shadcn@latest add https://mnrch-theme.cloud.run/r/data-table.json
+npx shadcn@latest add https://mnrch-theme.cloud.run/r/blocks.json
+```
+
+### Option 2: Install npm Packages with Tree-Shakeable Subpaths
+
+```tsx
+import '@monarch/core/tokens.css';
+import '@monarch/react/styles.css';
+
+import { MonarchProvider, Button } from '@monarch/react';
+import { DataTable } from '@monarch/react/data-table';
+import { ChartContainer, LineChart } from '@monarch/react/charts';
+import { AnalyticsDashboardBlock } from '@monarch/react/blocks';
+
+export function App() {
+  return (
+    <MonarchProvider defaultTheme="dark" density="comfortable" direction="ltr">
+      <Button variant="monarch">Deploy Revision</Button>
+    </MonarchProvider>
+  );
+}
+```
+
+---
+
+## Verified Benchmarks & Quality Gates
+
+Reproducible benchmark results ([`scripts/benchmark.ts`](./scripts/benchmark.ts), recorded in [`docs/audit/BENCHMARK-REPORT.md`](./docs/audit/BENCHMARK-REPORT.md)) on Node.js `v22.23.5` / Intel Xeon @ 2.30 GHz (median of 5 runs):
+
+| Dataset Size | Virtual Window Slice (ms) | Rendered DOM Rows | Global Search Filter (ms) | Numeric Sort (ms) | Safe CSV Export (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| **1,000 rows** | `0.004` | `22` | `0.344` | `0.294` | `2.050` |
+| **10,000 rows** | `0.001` | `22` | `1.770` | `3.269` | `20.948` |
+| **100,000 rows** | `0.001` | `22` | `14.479` | `39.712` | `13.136` (first 10k) |
+
+### Full Verification Commands
+
+```bash
+pnpm install
+pnpm check                  # build + strict typecheck + eslint (--max-warnings 0) + prettier + 49 Vitest tests + 3 consumer fixtures + source-copy distribution proof
+pnpm validate:registry      # verify all 22 registry items, DAG integrity, and synced /r/*.json files
+pnpm wc:check && pnpm wc:test  # verify 33 legacy Web Components + 3 System HUD elements
+pnpm exec tsx scripts/benchmark.ts  # run reproducible 1k/10k/100k DataTable benchmarks
+```
+
+---
+
+## Standalone Vanilla Web Components (`<monarch-*>`)
+
+Zero-dependency, framework-agnostic Vanilla Web Components in the **Solo Leveling System HUD** aesthetic — preserved alongside the React monorepo.
+
+- **33 Core UI Controls:** `accordion`, `alert`, `button`, `calendar`, `card`, `checkbox`, `color`, `combobox`, `command`, `copy`, `counter`, `drawer`, `input`, `like`, `menu`, `modal`, `otp`, `pagination`, `progress`, `radio`, `rating`, `select`, `slider`, `sortable`, `spinner`, `stepper`, `tabs`, `tags`, `textarea`, `toast`, `toggle`, `tooltip`, `upload`
+- **Monarch System HUD Pack (`window.js`):** `<monarch-window>`, `<monarch-change>`, `<monarch-backdrop>`
+- **TypeScript Declarations:** [`types-monarch-theme.d.ts`](./types-monarch-theme.d.ts)
 
 ```html
 <script src="./button.js"></script>
@@ -29,30 +94,15 @@ Drop any control `<script>` tag into plain HTML, React, Vue, or Svelte:
 </monarch-window>
 ```
 
-Toggle Light/Dark theme via `<html data-theme="light">` or override CSS variables:
+---
 
-```css
-:root {
-  --mc-acc: #5fd0ff;
-  --mc-ok: #4dffa6;
-}
-```
+## Documentation & Governance
 
-Enable optional Web Audio synthesized HUD cues (off by default):
-
-```js
-window.MonarchFX.sound = true;
-```
-
-## Development & Verification
-
-```sh
-node tools/build.mjs          # Stamp core.js into every component file
-node tools/build.mjs --check  # Verify all component files match core.js
-node tools/test.mjs           # Run static security, API, and integrity checks
-```
-
-Open [`demo.html`](./demo.html) or [`starter.html`](./starter.html) in a browser to inspect every component interactively in Dark and Light modes.
+- [Architecture Overview](./docs/ARCHITECTURE.md) & [Architecture Decision Records](./docs/adr/)
+- [Component Coverage Matrix](./docs/COMPONENT-COVERAGE-MATRIX.md)
+- [Migration Guide](./docs/MIGRATION-GUIDE.md) & [Changelog](./CHANGELOG.md)
+- [Security Audit](./docs/SECURITY-AUDIT.md), [Accessibility Audit](./docs/audit/ACCESSIBILITY-AUDIT.md), [Performance & Benchmark Report](./docs/audit/BENCHMARK-REPORT.md)
+- [Release Readiness Checklist](./docs/RELEASE-CHECKLIST.md)
 
 ## License
 

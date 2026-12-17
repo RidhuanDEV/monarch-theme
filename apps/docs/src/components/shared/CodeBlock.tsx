@@ -1,5 +1,6 @@
 import { Check, ChevronDown, ChevronUp, Copy } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import type { HighlighterCore } from 'shiki/core';
 
 import { useMonarch } from '@monarch/react';
 
@@ -9,6 +10,30 @@ export interface CodeBlockProps {
   readonly filename?: string;
   readonly collapsible?: boolean;
   readonly maxCollapsedLines?: number;
+}
+
+let highlighterPromise: Promise<HighlighterCore> | null = null;
+
+function getHighlighter(): Promise<HighlighterCore> {
+  if (!highlighterPromise) {
+    highlighterPromise = Promise.all([
+      import('shiki/core'),
+      import('shiki/engine/javascript'),
+    ]).then(([core, jsEngine]) =>
+      core.createHighlighterCore({
+        themes: [import('shiki/themes/github-dark.mjs'), import('shiki/themes/github-light.mjs')],
+        langs: [
+          import('shiki/langs/tsx.mjs'),
+          import('shiki/langs/ts.mjs'),
+          import('shiki/langs/bash.mjs'),
+          import('shiki/langs/css.mjs'),
+          import('shiki/langs/json.mjs'),
+        ],
+        engine: jsEngine.createJavaScriptRegexEngine(),
+      }),
+    );
+  }
+  return highlighterPromise;
 }
 
 export function CodeBlock(props: CodeBlockProps) {
@@ -23,14 +48,14 @@ export function CodeBlock(props: CodeBlockProps) {
   const lineCount = trimmed.split('\n').length;
   const needsCollapse = collapsible && lineCount > maxCollapsedLines;
 
-  // Lazy-load Shiki so it never bloats the initial client entry chunk.
+  // Fine-grained lazy Shiki highlighter (JS regex engine, 5 grammars, 0 WASM).
   useEffect(() => {
     let active = true;
     const themeName = resolvedTheme === 'light' ? 'github-light' : 'github-dark';
 
-    void import('shiki/bundle/web')
-      .then((shiki) =>
-        shiki.codeToHtml(trimmed, {
+    void getHighlighter()
+      .then((highlighter) =>
+        highlighter.codeToHtml(trimmed, {
           lang: language,
           theme: themeName,
         }),

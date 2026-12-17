@@ -15,6 +15,9 @@ afterEach(() => {
   window.localStorage.clear();
   document.documentElement.removeAttribute('data-theme');
   document.documentElement.removeAttribute('data-motion');
+  document.documentElement.removeAttribute('data-mc-density');
+  document.documentElement.removeAttribute('data-mc-contrast');
+  document.documentElement.removeAttribute('dir');
   vi.restoreAllMocks();
 });
 
@@ -70,12 +73,12 @@ describe('Monarch Docs Application', () => {
       value: { writeText },
     });
 
-    renderRoute('/components/button');
+    const { container } = renderRoute('/components/button');
 
-    const bunBtn = screen.getByRole('button', { name: /^bun$/i });
+    const bunBtn = await screen.findByRole('button', { name: /^bun$/i });
     await user.click(bunBtn);
     expect(window.localStorage.getItem('monarch-docs-pm')).toBe('bun');
-    expect(screen.getByText(/bunx --bun shadcn@latest add @monarch\/button/i)).toBeTruthy();
+    expect(container.textContent).toMatch(/bunx --bun shadcn@latest add @monarch\/button/i);
 
     const codeTabs = screen.getAllByRole('tab', { name: /^code$/i });
     const firstCodeTab = codeTabs[0];
@@ -149,5 +152,41 @@ describe('Monarch Docs Application', () => {
       const raw = readFileSync(itemPath, 'utf8');
       expect(raw.length).toBeGreaterThan(20);
     }
+  });
+
+  it('renders /blocks showcase, filters categories, and switches Pricing localization (USD / IDR)', async () => {
+    const user = userEvent.setup();
+    renderRoute('/blocks');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Enterprise UI Blocks & Application Templates/i,
+      }),
+    ).toBeTruthy();
+
+    await user.click(screen.getByRole('tab', { name: 'Pricing' }));
+    expect(
+      screen.getByRole('region', { name: /Localized Pricing & Subscription Block/i }),
+    ).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'id-ID (IDR)' }));
+    expect(screen.getByText(/Untuk tim produk dan prototipe awal/i)).toBeTruthy();
+  });
+
+  it('switches Theme Builder density, contrast, RTL direction, and generates validated JSON v1', async () => {
+    const user = userEvent.setup();
+    const { container } = renderRoute('/themes');
+
+    await user.selectOptions(await screen.findByLabelText('Density'), 'compact');
+    await user.selectOptions(screen.getByLabelText('Contrast mode'), 'high');
+    await user.selectOptions(screen.getByLabelText('Layout direction'), 'rtl');
+
+    expect(
+      container.querySelector('[data-mc-density="compact"][data-mc-contrast="high"][dir="rtl"]'),
+    ).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: /Validated JSON \(v1\)/i }));
+    expect(screen.getByText(/monarch-theme\.json/i)).toBeTruthy();
   });
 });

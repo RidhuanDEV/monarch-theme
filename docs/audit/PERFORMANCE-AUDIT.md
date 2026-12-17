@@ -34,9 +34,9 @@
 4. **React Subpath Exports:**
    - As new components and heavy modules (DataTable, Charts, Editors, Workflow) are added, every heavy module MUST live behind independent subpath exports (`@monarch/react/data-table`, `@monarch/react/charts`, etc.) so core consumers pay zero bundle cost.
 
-## 4. Post Phase 1–5 Measured Improvements (2026-12-17)
+## 4. Post Phase 1–9 Measured Improvements (2026-12-17)
 
-- **Docs Main Entry Chunk:** Reduced from `559.27 kB` (`152.47 kB` gzip) to `355.76 kB` (`110.20 kB` gzip) via route-level `React.lazy` splitting in `apps/docs/src/app/App.tsx`.
-- **Subpath Tree-Shaking Exports:** Added independent subpath entrypoints in `packages/react/package.json` including `./data-table`, `./charts`, `./forms`, and `./enterprise`.
+- **Docs Main Entry Chunk:** Reduced from `559.27 kB` (`152.47 kB` gzip) to `356.72 kB` (`110.52 kB` gzip) via route-level `React.lazy` splitting in `apps/docs/src/app/App.tsx`.
+- **Fine-Grained Shiki Subsetting (`CodeBlock.tsx`):** Replaced `shiki/bundle/web` (100+ languages + Oniguruma WASM) with `shiki/core` + `shiki/engine/javascript` + 5 grammars (`tsx`, `ts`, `bash`, `css`, `json`) and 2 themes (`github-dark`, `github-light`). Total `apps/docs/dist` dropped from **`5.9 MB` down to `2.8 MB` (-52.5%)**, eliminating `cpp` (`785 kB`), `wasm` (`212 kB`), `php`, `blade`, and all Vite `> 500 kB` chunk warnings (`built in 1.19s`).
+- **Subpath Tree-Shaking Exports:** Added independent subpath entrypoints in `packages/react/package.json` including `./data-table`, `./charts`, `./forms`, `./enterprise`, and `./blocks`.
 - **DataTable Virtualization & Benchmarks:** Implemented `computeVirtualWindow` + `manualMode` server-side contract in `packages/react/src/components/data-table.tsx` and verified `1,000`, `10,000`, and `100,000`-row workloads (`<= 0.004 ms` virtual window slice, constant `22` DOM rows). Full hardware details and timings are recorded in [BENCHMARK-REPORT.md](./BENCHMARK-REPORT.md).
-- **Remaining Phase 9 Optimization:** Fine-grained Shiki grammar subsetting in `apps/docs/src/components/shared/CodeBlock.tsx` to eliminate unused grammar chunks (e.g., `cpp`, `blade`, `php`) from `apps/docs/dist`.

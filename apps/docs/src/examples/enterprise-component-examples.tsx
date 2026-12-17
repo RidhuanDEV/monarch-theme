@@ -490,7 +490,7 @@ export const ENTERPRISE_COMPONENT_DOCS: Readonly<Record<string, EnterpriseCompon
     name: 'Input & Form Field',
     category: 'Forms',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Accessible Input, PasswordInput, SearchInput, Textarea, Label, and FormField with auto-wired ARIA descriptions, errors, addons, and clearable state.',
     renderInteractiveHero: () => <InputHeroPreview />,
@@ -562,7 +562,7 @@ export function ProfileForm() {
     name: 'Checkbox, Switch, Radio & Slider',
     category: 'Forms',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Accessible Checkbox (with indeterminate mixed state), Switch, RadioGroup, and Slider form controls with native FormData compatibility.',
     renderInteractiveHero: () => <CheckboxHeroPreview />,
@@ -628,7 +628,7 @@ export function Preferences() {
     name: 'Tabs',
     category: 'Navigation',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Horizontal and vertical accessible Tabs with roving Arrow/Home/End keyboard navigation and underline/default styles.',
     renderInteractiveHero: () => <TabsHeroPreview />,
@@ -690,7 +690,7 @@ export function SectionTabs() {
     name: 'Accordion',
     category: 'Layout',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Composable single- and multi-expand Accordion disclosure primitive with ARIA region bindings.',
     renderInteractiveHero: () => (
@@ -769,7 +769,7 @@ export function SectionTabs() {
     name: 'Alert, Badge, Progress & States',
     category: 'Feedback',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Semantic Alert, Badge, Progress, Spinner, Skeleton, and EmptyState status primitives with ARIA live regions.',
     renderInteractiveHero: () => (
@@ -865,7 +865,7 @@ export function SectionTabs() {
     name: 'Toast',
     category: 'Feedback',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Queueable ToastProvider, Toaster, and useToast notification system with polite/assertive ARIA live announcements.',
     renderInteractiveHero: () => (
@@ -932,7 +932,7 @@ toast({ title: 'Deployment Live', description: 'Serving 100% traffic.', variant:
     name: 'System Panel & Layout',
     category: 'Monarch Signature',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Monarch signature SystemPanel HUD container alongside composable Box, Container, Stack, Flex, Grid, Separator, Surface, and ScrollArea primitives.',
     renderInteractiveHero: () => (
@@ -1016,7 +1016,7 @@ toast({ title: 'Deployment Live', description: 'Serving 100% traffic.', variant:
     name: 'Typography',
     category: 'Typography',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Semantic Text, Heading, Code, Kbd, and Blockquote primitives with truncation, line-clamping, and tabular numerals.',
     renderInteractiveHero: () => (
@@ -1094,7 +1094,7 @@ toast({ title: 'Deployment Live', description: 'Serving 100% traffic.', variant:
     name: 'Card, StatCard & Avatar',
     category: 'Data Display',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Composable Card, KPI StatCard with trend indicators, and Avatar/AvatarGroup with presence indicators and initials fallback.',
     renderInteractiveHero: () => (
@@ -1182,7 +1182,7 @@ toast({ title: 'Deployment Live', description: 'Serving 100% traffic.', variant:
     name: 'Breadcrumb, Pagination & Stepper',
     category: 'Navigation',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Accessible Breadcrumb, Pagination, and horizontal/vertical Stepper workflow navigation primitives.',
     renderInteractiveHero: () => <NavigationDemo />,
@@ -1231,7 +1231,7 @@ toast({ title: 'Deployment Live', description: 'Serving 100% traffic.', variant:
     name: 'Command, Drawer & Tooltip',
     category: 'Overlays',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Keyboard-driven searchable Command palette, multi-side Top-Layer Drawer/Sheet, and accessible Tooltip overlay primitives.',
     renderInteractiveHero: () => <CommandAndDrawerDemo />,
@@ -1281,7 +1281,7 @@ toast({ title: 'Deployment Live', description: 'Serving 100% traffic.', variant:
     name: 'Table & Enterprise DataTable',
     category: 'Data Display',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Semantic Table primitives and typed generic DataTable with sorting, search, pagination, row selection, bulk actions, column visibility, density toggle, expandable rows, and formula-safe CSV export.',
     renderInteractiveHero: () => <DataTableDemo />,

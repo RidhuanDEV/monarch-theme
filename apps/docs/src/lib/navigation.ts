@@ -30,7 +30,7 @@ export interface ComponentCatalogEntry {
   readonly registryName?: string;
 }
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const GITHUB_REPO_URL = 'https://github.com/RidhuanDEV/monarch-theme';
 
 export const SIDEBAR_NAV: readonly NavSection[] = [

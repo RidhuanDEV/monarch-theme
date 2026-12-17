@@ -68,7 +68,7 @@ const GUIDES: Record<string, GuideDocument> = {
         heading: 'Vite + React',
         body: [
           'Import @monarch/core/styles.css and @monarch/react/styles.css at your application entry, then wrap your app in MonarchProvider.',
-          'Note: Packages are currently pre-release (v0.1.0) in this monorepo. Once published to npm, install them with your package manager or link directly via pnpm workspace.',
+          'Note: Packages are versioned at v0.2.0 in this monorepo and via GitHub Releases / shadcn-compatible `/r/*.json` registry. Install via the registry CLI, link directly via pnpm workspace, or install published packages from npm.',
         ],
         code: {
           language: 'tsx',

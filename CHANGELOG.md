@@ -2,20 +2,20 @@
 
 All notable changes to **Monarch Theme** are documented in this file. This project follows Semantic Versioning.
 
-## [Unreleased] — Enterprise Design System Enhancement (Phases 0–10)
+## [0.2.0] — 2026-12-17
 
 ### Added
 - **Design System Foundation (`@monarch/core`):**
   - Expanded semantic tokens (`--mc-chart-1..8`, `--mc-overlay`, `--mc-surface-elevated`, typography display/tracking scales, border widths, icon & density-scaled control heights).
-  - Density modes (`compact`, `comfortable`, `spacious`), High-Contrast mode (`[data-mc-contrast="high"]` & `prefers-contrast: more`), and RTL logical layout support.
+  - Density modes (`compact`, `comfortable`, `spacious`), High-Contrast mode (`[data-mc-contrast="high"]` & `prefers-contrast: more`), RTL logical layout support, and custom Monarch-themed scrollbars (`@layer monarch.base`).
   - Versioned JSON Theme Engine (`v1`) with `serializeThemeConfig`, `parseThemeConfig` (rejecting prototype pollution, non-`--mc-*` keys, and CSS-injection payloads), `generateThemeCss`, `MONARCH_THEME_PRESETS`, and WCAG 2.2 contrast ratio helpers (`getContrastRatio`, `meetsWcagAA`, `meetsWcagAAA`).
 - **React Provider, Hooks & Accessibility (`@monarch/react`):**
   - Upgraded `MonarchProvider` with `density`, `contrast`, `direction`, `defaultPreset`, `customTokens`, scoped nested providers, `exportThemeJson`, `importThemeJson`, and `resetTheme`.
   - Added 5 shared hooks (`useControllableState`, `useDisclosure`, `useDebouncedValue`, `useMediaQuery`, `useReducedMotion`) and `VisuallyHidden`.
-- **Core, Advanced & Enterprise Components (15 new modules / 55+ primitives):**
+- **Core, Advanced, Enterprise & UI Block Modules (19 new modules / 75+ primitives & templates):**
   - Layout & HUD (`Box`, `Container`, `Stack`, `HStack`, `VStack`, `Flex`, `Grid`, `Separator`, `Surface`, `SystemPanel`, `ScrollArea`).
   - Typography (`Text`, `Heading`, `Code`, `Kbd`, `Blockquote`).
-  - Forms (`Label`, `FormField`, `Input`, `PasswordInput`, `SearchInput`, `Textarea`, `Checkbox` with `indeterminate`, `Switch`, `RadioGroup`, `Slider`).
+  - Forms (`Label`, `FormField`, `Input`, `PasswordInput`, `SearchInput`, `Textarea`, `Checkbox` with `indeterminate`, `Switch`, `RadioGroup`, `Slider` with full custom Monarch track & thumb styling).
   - Navigation & Overlays (`Tabs`, `Accordion`, `Breadcrumb`, `Pagination`, `Stepper`, `Tooltip`, `Drawer`, `Command`).
   - Feedback & Data Display (`Alert`, `Badge`, `Progress`, `Spinner`, `Skeleton`, `EmptyState`, `ToastProvider`/`Toaster`/`useToast`, `Card`, `StatCard`, `Avatar`, `AvatarGroup`).
   - Enterprise DataTable (`Table`, `DataTable` with windowed virtualization `computeVirtualWindow`, `manualMode` server-side contract, row selection, bulk actions, column visibility, density toggle, expandable rows, and formula-injection-safe CSV export).
@@ -23,9 +23,13 @@ All notable changes to **Monarch Theme** are documented in this file. This proje
   - Advanced Forms (`@monarch/react/forms`: `Combobox`, `TagInput`, locale-aware `NumberInput`, `OtpInput`, `DatePicker`, `FileUpload`, `DropdownMenu`).
   - Enterprise Suite (`@monarch/react/enterprise`: `KanbanBoard` with DnD + keyboard column selector, `Timeline`, `PermissionMatrix`, `TerminalViewer`, `ChatInterface`, `TokenUsageIndicator`).
   - Enterprise UI Blocks (`@monarch/react/blocks`: `AuthBlock`, `AnalyticsDashboardBlock`, `RbacConsoleBlock`, `DevOpsMonitorBlock`, `AiWorkspaceBlock`, `PricingSectionBlock` with `en-US` and `id-ID` examples).
-- **Documentation, Registry & Benchmarks:**
-  - Interactive `/blocks` showcase, upgraded `/themes` Theme Builder with live WCAG 2.2 contrast validation & JSON v1 export, and 19 stable component pages.
-  - 22 validated shadcn-compatible registry items in `registry/generated/` & `apps/docs/public/r/`.
+  - App Shell & Tree Navigation (`@monarch/react/shell`: `AppShell`, `CollapsibleSidebar`, `WorkspaceSwitcher`, `TreeView`, `ContextMenu`, `HoverCard`).
+  - DevOps & Developer Editors (`@monarch/react/editors`: unified/split `DiffViewer`, searchable `JsonViewer`, secret-masked `KeyValueEditor`, `CronBuilder`, zero-XSS `MarkdownRenderer`).
+  - Workflow & Scheduling (`@monarch/react/workflow`: `WorkflowCanvas`/DAG, `FilterExpressionBuilder`, `GanttTimeline`, `CalendarScheduler`).
+- **Documentation, Live Playgrounds, Registry & Benchmarks:**
+  - Live interactive `LivePropPlayground` on `/components/:slug` built 100% with Monarch custom components, zero raw HTML `<select>`/`<textarea>`/`<input type="range">` controls across `apps/docs`, and custom Monarch scrollbars.
+  - Interactive `/blocks` showcase, upgraded `/themes` Theme Builder with live WCAG 2.2 contrast validation & JSON v1 export, and 22 stable component pages.
+  - **25** validated shadcn-compatible registry items in `registry/generated/` & `apps/docs/public/r/`.
   - Reproducible 1k / 10k / 100k row benchmark harness (`scripts/benchmark.ts`) and measured report (`docs/audit/BENCHMARK-REPORT.md`).
   - Architecture Decision Records (`docs/adr/`), Security Audit (`docs/SECURITY-AUDIT.md`), Migration Guide (`docs/MIGRATION-GUIDE.md`), and Release Checklist (`docs/RELEASE-CHECKLIST.md`).
 

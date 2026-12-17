@@ -3,7 +3,7 @@
 An enterprise-grade React & Web Component design system in the **Monarch Futuristic System HUD** aesthetic — engineered for SaaS platforms, analytics dashboards, RBAC administration, DevOps telemetry, and AI workspaces.
 
 - **Live Interactive Docs & Theme Builder:** https://mnrch-theme.cloud.run (Cloud Run: https://monarch-theme-zshwayzeva-ue.a.run.app)
-- **Registry Compatibility:** 22 validated shadcn-compatible `@monarch/*` source-copy items + npm subpath exports
+- **Registry Compatibility:** 25 validated shadcn-compatible `@monarch/*` source-copy items + npm subpath exports
 - **Accessibility Target:** WCAG 2.2 AA (automated `axe-core` + keyboard navigation + high-contrast + RTL + `prefers-reduced-motion`)
 - **Zero Lock-in:** Install via npm packages (`@monarch/core`, `@monarch/react`), copy source via `shadcn` / `monarch-ui` CLI, or drop in the 36 standalone zero-dependency Vanilla Web Components.
 
@@ -13,11 +13,11 @@ An enterprise-grade React & Web Component design system in the **Monarch Futuris
 
 | Package / App | Description | Key Highlights |
 | --- | --- | --- |
-| [`packages/core`](./packages/core) (`@monarch/core`) | Framework-agnostic CSS tokens (`--mc-*`), versioned JSON theme engine (`v1`), WCAG 2.2 contrast utilities, spring physics, Canvas 2D VFX, and opt-in Web Audio SFX | Zero runtime deps, Dark/Light/High-Contrast/Compact/Spacious/RTL, prototype-pollution & CSS-injection hardened JSON parser |
-| [`packages/react`](./packages/react) (`@monarch/react`) | Accessible React 18/19 component library, enterprise charts, virtualized DataTable, advanced forms, RBAC/DevOps/AI modules, and 6 composable application blocks | 19 component modules + 6 UI blocks, independent tree-shakeable subpath exports (`./data-table`, `./charts`, `./forms`, `./enterprise`, `./blocks`), `'use client'` preserved |
+| [`packages/core`](./packages/core) (`@monarch/core`) | Framework-agnostic CSS tokens (`--mc-*`), custom scrollbars, versioned JSON theme engine (`v1`), WCAG 2.2 contrast utilities, spring physics, Canvas 2D VFX, and opt-in Web Audio SFX | Zero runtime deps, Dark/Light/High-Contrast/Compact/Spacious/RTL, prototype-pollution & CSS-injection hardened JSON parser |
+| [`packages/react`](./packages/react) (`@monarch/react`) | Accessible React 18/19 component library, enterprise charts, virtualized DataTable, advanced forms, RBAC/DevOps/AI/Shell/Editors/Workflow modules, and 6 composable application blocks | 22 component modules + 6 UI blocks, independent tree-shakeable subpath exports (`./data-table`, `./charts`, `./forms`, `./enterprise`, `./blocks`, `./shell`, `./editors`, `./workflow`), `'use client'` preserved |
 | [`packages/cli`](./packages/cli) (`monarch-ui`) | Zero-dependency CLI for initializing tokens and installing registry items | `init`, `add`, `list`, `diff`, `doctor` with safe non-destructive conflict handling |
-| [`registry`](./registry) | Single-source-of-truth shadcn-compatible registry (`@monarch/*`) | 22 validated items (`2` foundation + `19` component modules + `1` UI blocks pack), DAG & zero-drift verified |
-| [`apps/docs`](./apps/docs) (`@monarch/docs`) | Interactive documentation portal, `/components` catalog, `/blocks` showcase, `/themes` Theme Builder, and `/engine/playground` | Fine-grained Shiki JS highlighter (`2.8 MB` dist, zero WASM, zero Vite chunk warnings) |
+| [`registry`](./registry) | Single-source-of-truth shadcn-compatible registry (`@monarch/*`) | 25 validated items (`2` foundation + `22` component modules + `1` UI blocks pack), DAG & zero-drift verified |
+| [`apps/docs`](./apps/docs) (`@monarch/docs`) | Interactive documentation portal, live prop playgrounds, `/components` catalog, `/blocks` showcase, `/themes` Theme Builder, and `/engine/playground` | 100% custom Monarch controls & scrollbars, fine-grained Shiki JS highlighter (zero WASM) |
 | Root `*.js` | 33 standalone Vanilla Web Components + 3 System HUD elements (`window.js`) | Shadow DOM + `ElementInternals` (`FormData` ready) + Top-Layer `popover="manual"`, 100% preserved & tested |
 
 ---

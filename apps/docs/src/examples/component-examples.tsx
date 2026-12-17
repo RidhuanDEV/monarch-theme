@@ -564,7 +564,7 @@ export const COMPONENT_DOCS: Record<'button' | 'select' | 'popover' | 'dialog', 
     button: {
       slug: 'button',
       name: 'Button',
-      version: '0.1.0',
+      version: '0.2.0',
       status: 'stable',
       description:
         'Primary interactive action control with 7 semantic variants (including corner-bracket Monarch style), 4 sizes, accessible loading state, and optional Canvas VFX / WebAudio SFX.',
@@ -712,7 +712,7 @@ export function App() {
     select: {
       slug: 'select',
       name: 'Select',
-      version: '0.1.0',
+      version: '0.2.0',
       status: 'stable',
       description:
         'Accessible compound dropdown rendered in the browser Top Layer (Popover API) with roving keyboard navigation, disabled items, invalid state, and native HTML FormData support.',
@@ -823,7 +823,7 @@ export function RoleField() {
     popover: {
       slug: 'popover',
       name: 'Popover',
-      version: '0.1.0',
+      version: '0.2.0',
       status: 'stable',
       description:
         'Floating overlay panel powered by the native Popover API (Top Layer) with viewport collision clamping, Escape/outside dismissal, and automatic focus restoration.',
@@ -935,7 +935,7 @@ export function InfoPopover() {
     dialog: {
       slug: 'dialog',
       name: 'Dialog',
-      version: '0.1.0',
+      version: '0.2.0',
       status: 'stable',
       description:
         'Accessible modal dialog built on the native HTML <dialog>.showModal() Top Layer with circular Tab/Shift+Tab focus trapping, Escape handling, backdrop dismissal, and focus restoration.',

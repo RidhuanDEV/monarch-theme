@@ -1,7 +1,7 @@
 {
   "namespace": "@monarch",
   "homepage": "https://github.com/RidhuanDEV/monarch-theme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "items": [
     {
       "name": "monarch-core",

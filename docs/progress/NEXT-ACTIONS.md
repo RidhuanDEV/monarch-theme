@@ -1,10 +1,18 @@
 # Next Actions
 
-**Last Updated:** 2026-12-17
+**Last Updated:** 2026-12-17 (`v0.2.0`)
 
-## Release Complete (Phases 0–10 Shipped on `main`)
+## `v0.2.0` Release Execution (In Progress)
 
-1. **Final Live Deployment Verification (Executing Now):**
-   - Deploy final Phase 8–10 build (`apps/docs`, `2.8 MB` optimized dist) to Cloud Run (`monarch-theme`, `https://mnrch-theme.cloud.run`) and verify `/blocks`, `/components`, `/components/enterprise`, `/components/charts`, and `/themes` in the live browser.
-2. **Optional Post-v0.2.0 Backlog (Deferred Heavy / Specialized Subpaths):**
-   - Optional lazily loaded editors & visualizers (`RichTextEditor`, `CodeEditor`, `WorkflowCanvas` / `DagViewer`, `GanttTimeline`, `CalendarScheduler`, `TreeView`) and npm publish via `pnpm release` (Changesets) when ready to publish public packages.
+1. **Package Tarball Verification & GitHub Release:**
+   - Verify `pnpm pack` tarballs for `@monarch/core`, `@monarch/react`, and `monarch-ui` (`v0.2.0`, zero `workspace:*` leaks).
+   - Commit and push `v0.2.0` release prep to `main`, push annotated tag `v0.2.0`, and create GitHub Release `v0.2.0`.
+2. **Final Live Deployment & E2E Registry Verification:**
+   - Deploy `v0.2.0` docs & static `/r/*.json` registry to Cloud Run (`monarch-theme`, `https://mnrch-theme.cloud.run`).
+   - Run live registry E2E install smoke test against `https://mnrch-theme.cloud.run/r/*.json`.
+   - Run live browser verification across `/components`, `/components/button` (`LivePropPlayground`), `/components/shell`, `/components/editors`, `/components/workflow`, `/blocks`, and `/themes` (verifying custom scrollbars and zero raw HTML form controls).
+
+## Optional Future Tracks (Post-`v0.2.0`)
+
+- **Track 3 (Playwright E2E + Visual Regression CI):** Automated multi-viewport Playwright checks in GitHub Actions.
+- **Public npm Publishing:** Publish tarballs via Changesets (`pnpm release`) when npm credentials are configured.

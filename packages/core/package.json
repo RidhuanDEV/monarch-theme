@@ -1,6 +1,6 @@
 {
   "name": "@monarch/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic Monarch Design System CSS tokens, Spring Physics, Canvas 2D VFX, and opt-in Web Audio engine.",
   "type": "module",
   "license": "MIT",

@@ -1,7 +1,7 @@
 {
   "name": "@monarch/docs",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Interactive Monarch Theme UI documentation dashboard, playgrounds, and static registry host.",
   "type": "module",
   "dependencies": {

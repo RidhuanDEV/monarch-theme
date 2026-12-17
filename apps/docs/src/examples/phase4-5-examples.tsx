@@ -384,7 +384,7 @@ export const PHASE4_5_COMPONENT_DOCS: Readonly<Record<string, EnterpriseComponen
     name: 'Charts & Data Visualization',
     category: 'Data Display',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Token-integrated ChartContainer, LineChart, AreaChart, BarChart, DonutChart, Sparkline, and GaugeChart with WCAG accessible data table toggle and CSV export.',
     renderInteractiveHero: () => <ChartsShowcase />,
@@ -441,7 +441,7 @@ export const PHASE4_5_COMPONENT_DOCS: Readonly<Record<string, EnterpriseComponen
     name: 'Advanced Forms & Menus',
     category: 'Forms',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'Searchable/creatable Combobox, TagInput, locale-aware NumberInput (Intl currency), OtpInput, DatePicker, validated FileUpload dropzone, and DropdownMenu.',
     renderInteractiveHero: () => <AdvancedFormsShowcase />,
@@ -499,7 +499,7 @@ export const PHASE4_5_COMPONENT_DOCS: Readonly<Record<string, EnterpriseComponen
     name: 'Enterprise Admin, DevOps & AI Suite',
     category: 'Monarch Signature',
     status: 'stable',
-    version: '0.1.0',
+    version: '0.2.0',
     description:
       'KanbanBoard (DnD + keyboard move), Timeline, RBAC PermissionMatrix, TerminalViewer log stream, and streaming AI ChatInterface with ToolCallDisplay and TokenUsageIndicator.',
     renderInteractiveHero: () => <EnterpriseSuiteShowcase />,

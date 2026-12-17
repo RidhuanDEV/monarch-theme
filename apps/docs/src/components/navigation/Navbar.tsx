@@ -63,6 +63,7 @@ export function Navbar() {
             {[
               { to: '/docs/introduction', label: 'Docs' },
               { to: '/components', label: 'Components' },
+              { to: '/blocks', label: 'Blocks' },
               { to: '/themes', label: 'Themes' },
               { to: '/engine/playground', label: 'Engine' },
             ].map((item) => (

@@ -434,6 +434,35 @@
           "type": "registry:block"
         }
       ]
+    },
+    {
+      "name": "blocks",
+      "type": "registry:block",
+      "title": "Enterprise UI Blocks & Application Templates",
+      "description": "Production-ready application templates composing Monarch primitives: AuthBlock, AnalyticsDashboardBlock, RbacConsoleBlock, DevOpsMonitorBlock, AiWorkspaceBlock, and PricingSectionBlock.",
+      "categories": ["enterprise", "blocks"],
+      "status": "stable",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@monarch/monarch-provider",
+        "@monarch/button",
+        "@monarch/card",
+        "@monarch/charts",
+        "@monarch/data-table",
+        "@monarch/enterprise",
+        "@monarch/feedback",
+        "@monarch/input",
+        "@monarch/advanced-forms",
+        "@monarch/select"
+      ],
+      "files": [
+        {
+          "source": "packages/react/src/components/blocks.tsx",
+          "path": "components/ui/blocks.tsx",
+          "target": "components/ui/blocks.tsx",
+          "type": "registry:block"
+        }
+      ]
     }
   ]
 }

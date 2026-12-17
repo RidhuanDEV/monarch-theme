@@ -271,7 +271,7 @@ function EnterpriseSuiteShowcase() {
           }}
         />
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="flex flex-col gap-5">
           <PermissionMatrix
             roles={[
               { id: 'admin', name: 'Admin' },

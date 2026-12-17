@@ -2958,4 +2958,188 @@
     border-top: 1px solid var(--mc-border);
     background-color: var(--mc-surface);
   }
+
+  /* ---- Phase 8: Enterprise UI Blocks & Templates ---- */
+  [data-slot='block-dashboard'],
+  [data-slot='block-rbac'],
+  [data-slot='block-devops'],
+  [data-slot='block-ai'],
+  [data-slot='block-pricing'] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .mc-block-auth {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  [data-slot='block-auth-header'],
+  [data-slot='block-icon-title'] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  [data-slot='block-auth-icon'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--mc-radius);
+    border: 1px solid var(--mc-primary);
+    background-color: color-mix(in srgb, var(--mc-primary) 14%, transparent);
+    color: var(--mc-primary);
+    flex-shrink: 0;
+  }
+
+  [data-slot='block-auth-form'] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  [data-slot='block-auth-sso'] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--mc-border);
+  }
+
+  [data-slot='block-header-row'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  [data-slot='block-title'] {
+    font-family: var(--mc-font-display);
+    font-size: var(--mc-text-lg);
+    font-weight: var(--mc-weight-bold);
+    color: var(--mc-foreground);
+  }
+
+  [data-slot='block-subtitle'] {
+    font-size: var(--mc-text-xs);
+    color: var(--mc-muted-foreground);
+  }
+
+  [data-slot='block-mode-tabs'] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--mc-radius);
+    border: 1px solid var(--mc-border);
+    background-color: var(--mc-surface);
+  }
+
+  [data-slot='block-mode-tab'] {
+    padding: 0.375rem 0.75rem;
+    border: none;
+    border-radius: var(--mc-radius-xs);
+    background: transparent;
+    color: var(--mc-muted-foreground);
+    font-size: var(--mc-text-xs);
+    font-weight: var(--mc-weight-semibold);
+    cursor: pointer;
+    transition:
+      background-color var(--mc-motion-duration) var(--mc-ease-standard),
+      color var(--mc-motion-duration) var(--mc-ease-standard);
+  }
+
+  [data-slot='block-mode-tab'][data-active='true'] {
+    background-color: var(--mc-primary);
+    color: var(--mc-primary-foreground);
+  }
+
+  [data-slot='block-mode-tab']:focus-visible {
+    outline: var(--mc-focus-ring-width, 2px) solid var(--mc-ring);
+    outline-offset: var(--mc-focus-ring-offset, 2px);
+  }
+
+  [data-slot='block-kpi-grid'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.875rem;
+  }
+
+  [data-slot='block-chart-grid'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+  }
+
+  [data-slot='block-two-col'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  [data-slot='block-service-grid'],
+  [data-slot='block-pricing-grid'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  [data-slot='block-pricing-grid'] [data-highlighted='true'] {
+    border-color: var(--mc-primary);
+    box-shadow: 0 0 0 1px var(--mc-primary);
+  }
+
+  [data-slot='block-prompt-presets'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  [data-slot='block-price-row'] {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+  }
+
+  [data-slot='block-price-amount'] {
+    font-family: var(--mc-font-display);
+    font-size: var(--mc-text-2xl);
+    font-weight: var(--mc-weight-bold);
+    color: var(--mc-foreground);
+  }
+
+  [data-slot='block-price-unit'] {
+    font-size: var(--mc-text-xs);
+    color: var(--mc-muted-foreground);
+  }
+
+  [data-slot='block-feature-list'] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot='block-feature-item'] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--mc-text-sm);
+    color: var(--mc-foreground);
+  }
+
+  [data-slot='block-feature-item'] svg {
+    color: var(--mc-primary);
+    flex-shrink: 0;
+  }
 }

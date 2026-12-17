@@ -192,8 +192,14 @@ export const SIDEBAR_NAV: readonly NavSection[] = [
     ],
   },
   {
-    title: 'Registry',
+    title: 'Blocks & Registry',
     items: [
+      {
+        title: 'UI Blocks & Templates',
+        href: '/blocks',
+        badge: 'stable',
+        keywords: ['blocks', 'templates', 'dashboard', 'auth', 'rbac', 'devops', 'ai', 'pricing'],
+      },
       {
         title: 'Registry Architecture',
         href: '/docs/registry',

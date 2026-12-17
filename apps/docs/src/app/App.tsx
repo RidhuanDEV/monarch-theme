@@ -7,6 +7,9 @@ import { DocsLayout } from '@/layouts/DocsLayout';
 import { DocsPreferencesProvider } from '@/providers/docs-preferences';
 import { HomePage } from '@/routes/HomePage';
 
+const BlocksPage = lazy(() =>
+  import('@/routes/BlocksPage').then((m) => ({ default: m.BlocksPage })),
+);
 const ComponentDetailPage = lazy(() =>
   import('@/routes/ComponentDetailPage').then((m) => ({ default: m.ComponentDetailPage })),
 );
@@ -67,6 +70,7 @@ export function AppRoutes() {
         <Route path="/docs/:slug" element={<DocGuidePage />} />
         <Route path="/components" element={<ComponentsIndexPage />} />
         <Route path="/components/:slug" element={<ComponentDetailPage />} />
+        <Route path="/blocks" element={<BlocksPage />} />
         <Route path="/themes" element={<ThemePlaygroundPage />} />
         <Route path="/engine/playground" element={<EffectPlaygroundPage />} />
         <Route path="*" element={<NotFoundPage />} />

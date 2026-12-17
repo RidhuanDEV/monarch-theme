@@ -146,6 +146,28 @@ export {
 } from './components/enterprise.js';
 
 export {
+  AiWorkspaceBlock,
+  AnalyticsDashboardBlock,
+  AuthBlock,
+  DevOpsMonitorBlock,
+  PricingSectionBlock,
+  RbacConsoleBlock,
+  type AiModelOption,
+  type AiWorkspaceBlockProps,
+  type AnalyticsDashboardBlockProps,
+  type AnalyticsRow,
+  type AuthBlockProps,
+  type AuthCredentials,
+  type AuthMode,
+  type DevOpsMonitorBlockProps,
+  type PricingSectionBlockProps,
+  type PricingTier,
+  type RbacConsoleBlockProps,
+  type RbacMember,
+  type ServiceHealthItem,
+} from './components/blocks.js';
+
+export {
   Dialog,
   DialogClose,
   DialogContent,

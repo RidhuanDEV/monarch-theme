@@ -19,13 +19,13 @@
   - Implemented Advanced Forms & Action Menus (`@monarch/react/forms`: `Combobox` single/multi/creatable, `TagInput`, locale-aware `NumberInput`, `OtpInput`, `DatePicker`, `FileUpload` dropzone, `DropdownMenu`).
 - [x] **Phase 5 — Enterprise Component Expansion (Core Wave):**
   - Implemented Enterprise Domain Suite (`@monarch/react/enterprise`: `KanbanBoard` with drag-and-drop + keyboard column move selector, `Timeline`, `PermissionMatrix`, `TerminalViewer`, `ChatInterface` with streaming/cancel/regenerate, `TokenUsageIndicator`).
-- [x] **Phase 6 & 7 — Docs Platform, Theme Builder & Registry:** Promoted all **19 UI component modules** (**21 total registry items** including `monarch-core` & `monarch-provider`) to `stable` with live interactive previews and documentation routes, upgraded `/themes` into a full Theme Builder (WCAG 2.2 contrast validation, density/contrast/RTL controls, JSON import/export), added route-level `React.lazy` splitting (`355.76 kB` / `110.20 kB` gzip), added subpath exports (`./charts`, `./forms`, `./enterprise`), and synced all 23 `/r/*.json` & generated doc artifacts.
+- [x] **Phase 6 & 7 — Docs Platform, Theme Builder & Registry:** Promoted all **19 UI component modules** to `stable` with live interactive previews and documentation routes, upgraded `/themes` into a full Theme Builder (WCAG 2.2 contrast validation, density/contrast/RTL controls, JSON import/export), added route-level `React.lazy` splitting, and added subpath exports (`./charts`, `./forms`, `./enterprise`, `./blocks`).
+- [x] **Phase 8 — Enterprise UI Blocks & Application Templates:** Implemented 6 production-ready composable blocks in `packages/react/src/components/blocks.tsx` (`AuthBlock`, `AnalyticsDashboardBlock`, `RbacConsoleBlock`, `DevOpsMonitorBlock`, `AiWorkspaceBlock`, `PricingSectionBlock` with `en-US`/`id-ID` localization), added `@monarch/react/blocks` subpath + `@monarch/blocks` registry manifest (**22 validated registry items**), added `/blocks` interactive showcase route, fixed `PermissionMatrix` responsive column layout, and passed `axe-core` WCAG 2.2 tests (`47` Vitest tests total).
 
 ## Exact Next Implementation Step
 
-1. Deploy verified Phase 4–5 build (`apps/docs`) to Cloud Run (`monarch-theme` in `us-east1`) and verify `https://mnrch-theme.cloud.run` in the browser across `/components`, `/components/charts`, `/components/advanced-forms`, `/components/enterprise`, and `/themes`.
-2. Next milestone (**Phases 8–10**):
-   - Build reusable Enterprise UI Blocks & Application Templates (`/blocks` or `/templates`: Auth, Dashboard, RBAC Admin, AI Chat, DevOps Incident).
-   - Subset Shiki grammars in `CodeBlock.tsx` to shrink `apps/docs/dist` footprint.
-   - Add Playwright E2E + visual regression suite.
-   - Update root `README.md`, `CHANGELOG.md`, ADRs, and Release Readiness Checklist.
+1. **Phase 9 — Quality Hardening & Bundle Optimization:**
+   - Subset Shiki grammars in `apps/docs/src/components/shared/CodeBlock.tsx` to eliminate unused grammar chunks (`cpp`, `php`, `blade`, `wasm`) from `apps/docs/dist`.
+   - Add automated E2E / responsive & theme integration tests and verify zero bundle warnings.
+2. **Phase 10 — Release Readiness:**
+   - Modernize root `README.md`, add `CHANGELOG.md`, Architecture Decision Records (`docs/adr/`), `docs/MIGRATION-GUIDE.md`, `docs/SECURITY-AUDIT.md`, and `docs/RELEASE-CHECKLIST.md`.

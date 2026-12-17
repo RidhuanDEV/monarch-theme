@@ -19,6 +19,10 @@
       "types": "./dist/components/accordion.d.ts",
       "import": "./dist/components/accordion.js"
     },
+    "./blocks": {
+      "types": "./dist/components/blocks.d.ts",
+      "import": "./dist/components/blocks.js"
+    },
     "./button": {
       "types": "./dist/components/button.d.ts",
       "import": "./dist/components/button.js"
